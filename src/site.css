@@ -1,0 +1,20 @@
+/* ---- public site additions ---- */
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:8px 12px}
+#authslot{display:inline-flex;gap:4px;align-items:center}
+#authslot a.signin{border:2px solid var(--cream);border-radius:4px}
+.crumbs{font-size:14px;color:var(--soft)}.crumbs a{color:var(--denim)}
+h2.h3{font-size:20px;margin:0 0 8px}
+fieldset.step{border:0;padding:0;margin:0 0 8px;display:grid;gap:14px}fieldset.step>legend{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--navy);margin-bottom:8px;padding:0}
+fieldset.newboard{border:2px dashed var(--line);border-radius:6px;padding:16px;margin:0;display:grid;gap:16px}fieldset.newboard legend{font-weight:700;padding:0 6px}
+#f{display:grid;gap:18px;max-width:820px}
+.narrow{max-width:520px}.prose-wide{max-width:60em}
+.ranked{list-style:none;padding:0;margin:24px 0;display:grid;gap:18px}.ranked li{display:grid;grid-template-columns:44px 160px 1fr;gap:16px;align-items:center;border:2px solid var(--line);border-radius:6px;padding:14px}
+.ranked .rk{font-family:"Alfa Slab One",serif;font-size:30px;color:var(--red);text-align:center}.ranked p{margin:4px 0}.ranked h2 a{color:var(--navy);text-decoration:none}
+@media(max-width:640px){.ranked li{grid-template-columns:36px 1fr}.ranked .rkimg{display:none}}
+.cols{columns:3 200px;padding-left:20px}
+.tabs{display:flex;gap:8px;margin:0 0 18px}.tabs button{flex:1;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:4px;font-weight:700;cursor:pointer;color:var(--ink)}.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.authform{display:grid;gap:14px}.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin:6px 0}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.btn.google{background:#fff;color:var(--ink);border:2px solid var(--line);display:flex;gap:10px;justify-content:center;align-items:center;width:100%}
+.linkbtn{background:none;border:0;color:var(--denim);text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+.modi{border:2px solid var(--line);border-radius:6px;padding:16px;margin:0 0 16px;background:#fff}.modi textarea{min-height:60px}
+.ok{border-color:#2c6b3a!important}

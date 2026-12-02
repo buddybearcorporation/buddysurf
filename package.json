@@ -1,0 +1,9 @@
+{
+  "name": "buddysurf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node src/build.mjs && npx --yes serve dist"
+  }
+}
