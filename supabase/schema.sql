@@ -27,6 +27,7 @@ begin
                            nullif(left(trim(new.raw_user_meta_data->>'full_name'), 40), ''), 'BuddySurf member'));
   return new;
 end $$;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
 
 create function public.is_moderator() returns boolean
@@ -50,12 +51,20 @@ create table public.posts (
 );
 create index posts_board on public.posts (board_id, status);
 create index posts_status on public.posts (status, created_at);
+create index posts_user on public.posts (user_id);
 alter table public.posts enable row level security;
 create policy "read approved, own, or as moderator" on public.posts for select
   using (status = 'approved' or user_id = auth.uid() or public.is_moderator());
+-- Rate limit: at most 20 posts an hour per member (a function, so the policy doesn't query its own table).
+create function public.my_recent_post_count() returns bigint
+language sql stable security definer set search_path = public as $$
+  select count(*) from public.posts where user_id = auth.uid() and created_at > now() - interval '1 hour'
+$$;
+revoke execute on function public.my_recent_post_count() from public, anon;
+grant execute on function public.my_recent_post_count() to authenticated;
 create policy "members post as themselves, pending only" on public.posts for insert to authenticated
-  with check (user_id = auth.uid() and status = 'pending' and note is null and moderated_at is null
-              and (select count(*) from public.posts p where p.user_id = auth.uid() and p.created_at > now() - interval '1 hour') < 20);
+  with check (user_id = (select auth.uid()) and status = 'pending' and note is null and moderated_at is null
+              and public.my_recent_post_count() < 20);
 create policy "moderators update" on public.posts for update using (public.is_moderator()) with check (public.is_moderator());
 create policy "moderators or authors delete" on public.posts for delete using (public.is_moderator() or (user_id = auth.uid() and status = 'pending'));
 

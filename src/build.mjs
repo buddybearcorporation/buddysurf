@@ -1,5 +1,6 @@
 // BuddySurf static site builder. No dependencies: `node src/build.mjs` writes ./dist.
 // Env: SITE_URL, SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_AUTH ("true" to show the Google button).
+// The Supabase defaults below are the project's public anon key and URL (safe to publish; access is enforced by row-level security).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -286,7 +287,7 @@ for (const [p, html] of pages) {
   fs.writeFileSync(file, html);
 }
 fs.writeFileSync(path.join(out, "styles.css"), fs.readFileSync(path.join(root, "src/base.css"), "utf8") + "\n" + fs.readFileSync(path.join(root, "src/site.css"), "utf8"));
-fs.writeFileSync(path.join(out, "config.js"), `window.BS_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "", supabaseKey: process.env.SUPABASE_ANON_KEY || "", google: process.env.GOOGLE_AUTH === "true", boards: boards.map(b => ({ id: b.id, name: b.name })) }).replace(/</g, "\\u003c")};`);
+fs.writeFileSync(path.join(out, "config.js"), `window.BS_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "https://dglgyedsmqfdyggcdcfj.supabase.co", supabaseKey: process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnbGd5ZWRzbXFmZHlnZ2NkY2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNTE1MTksImV4cCI6MjExMTgyNzUxOX0.OT_dEiovKEK-vjwAYklcPOmjbVSRgiAz4MZ2wudGFiw", google: process.env.GOOGLE_AUTH === "true", boards: boards.map(b => ({ id: b.id, name: b.name })) }).replace(/</g, "\\u003c")};`);
 const indexable = pages.filter(([p, h]) => !h.includes('name="robots" content="noindex"')).map(([p]) => p);
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `<url><loc>${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nDisallow: /account/\nDisallow: /moderate/\nDisallow: /login/\nSitemap: ${url("/sitemap.xml")}\n`);
