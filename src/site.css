@@ -18,3 +18,8 @@ fieldset.newboard{border:2px dashed var(--line);border-radius:6px;padding:16px;m
 .linkbtn{background:none;border:0;color:var(--denim);text-decoration:underline;cursor:pointer;padding:0;font:inherit}
 .modi{border:2px solid var(--line);border-radius:6px;padding:16px;margin:0 0 16px;background:#fff}.modi textarea{min-height:60px}
 .ok{border-color:#2c6b3a!important}
+/* Glossy red: brighter base, soft top highlight and a subtle sheen */
+.hero{background:radial-gradient(120% 70% at 20% 0%,#f2493a 0%,#dc3328 40%,#c4241e 80%,#ad1d18 100%);position:relative}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:40%;background:linear-gradient(180deg,#ffffff1c,#ffffff00);pointer-events:none}
+.hero>*{position:relative}
+header{border-bottom-color:#e23b2f}footer{border-top-color:#e23b2f}
