@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "dist");
-const SITE = (process.env.SITE_URL || process.env.URL || "https://buddysurf.netlify.app").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL || "https://buddy.surf").replace(/\/$/, "");
 const boards = JSON.parse(fs.readFileSync(path.join(root, "data/boards.json"), "utf8"));
 const HERO = fs.readFileSync(path.join(root, "src/hero.svg"), "utf8");
 const TYPES = ["Shortboard", "Fish", "Mid-length", "Longboard", "Groveler", "Step-up"];
