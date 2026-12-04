@@ -44,3 +44,12 @@ Claude already set this up: the Supabase project `buddysurf` (US West), tables, 
 ## Making changes
 
 Every push to the `main` branch rebuilds the site automatically. Board reviews live in `data/boards.json`.
+
+## SoCal conditions strip
+
+The strip under the header (`public/surf.js`) shows wave height, swell period and direction, and the next tide for eight SoCal breaks. It runs in each visitor's browser and caches the data for 3 hours, so it stays current without rebuilds.
+
+- Waves and swell: [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api). These are offshore model values, not surf-face heights. **The free tier is for non-commercial use only.** Once the site earns money (affiliate links, ads, merch), switch to a paid Open-Meteo plan (add its API key to the request in `public/surf.js`) or another source.
+- Tides: [NOAA CO-OPS](https://api.tidesandcurrents.noaa.gov/api/prod/) predictions, free and public domain. Stations: Santa Barbara 9411340, Santa Monica 9410840, Los Angeles 9410660, La Jolla 9410230.
+- NOAA NDBC buoys aren't used: their data files don't allow browser requests (no CORS).
+- To change the breaks, edit the `BREAKS` list at the top of `public/surf.js`.

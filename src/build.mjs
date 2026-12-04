@@ -73,6 +73,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="/config.js"></script>
 <script type="module" src="/app.js"></script>
+<script type="module" src="/surf.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,6 +81,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
   <a class="logo" href="/" aria-label="BuddySurf home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#b8362b" stroke="#f4ead6" stroke-width="2"/><path d="M20 5 L23.5 15 L34 15 L25.5 21.5 L28.5 32 L20 25.5 L11.5 32 L14.5 21.5 L6 15 L16.5 15 Z" fill="#f4ead6"/></svg>BuddySurf</a>
   <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${(h === "/" ? p === "/" : p.startsWith(h)) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<span id="authslot"><a href="/login/" class="signin">Sign in</a></span></nav>
 </div></header>
+<section id="conditions" class="cond" aria-label="SoCal surf conditions today" hidden></section>
 <main id="main">${body}</main>
 <footer class="band"><div class="wrap">
   <span class="logo">BuddySurf</span>
