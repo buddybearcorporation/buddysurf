@@ -11,7 +11,7 @@ const BREAKS = [
   ["Swamis", 33.03, -117.31, "9410230"],
   ["La Jolla", 32.83, -117.29, "9410230"],
 ];
-const KEY = "bs-cond-v1", MAX_AGE = 3 * 3600e3, TZ = "America/Los_Angeles";
+const KEY = "bs-cond-v2", MAX_AGE = 3 * 3600e3, TZ = "America/Los_Angeles";
 const el = document.getElementById("conditions");
 
 const compass = d => ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
@@ -45,7 +45,7 @@ function render(d) {
   const now = nowLA();
   const cards = BREAKS.map(([name, , , st], i) => {
     const w = d.waves[i] || {}, c = w.current || {}, max = w.daily?.wave_height_max?.[0];
-    const dir = c.swell_wave_direction ?? c.wave_direction, per = c.swell_wave_period ?? c.wave_period;
+    const dir = c.wave_direction ?? c.swell_wave_direction, per = c.wave_period ?? c.swell_wave_period;
     const next = (d.tides[st] || []).find(t => t.t > now);
     const tide = next ? `${next.type === "H" ? "High" : "Low"} ${clock(next.t)}` : "";
     return `<li class="cond-c">
