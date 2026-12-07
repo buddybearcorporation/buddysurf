@@ -261,6 +261,9 @@ add("/account/", layout({ path: "/account/", title: "Your account | BuddySurf", 
 add("/moderate/", layout({ path: "/moderate/", title: "Moderation queue | BuddySurf", desc: "Moderation queue.", noindex: true,
   body: `<section class="band"><div class="wrap"><h1>Moderation queue</h1><div id="cfgmsg"></div><div id="modq"><p class="meta">Loading…</p></div></div></section>` }));
 
+add("/stats/", layout({ path: "/stats/", title: "Site stats | BuddySurf", desc: "Site stats.", noindex: true,
+  body: `<section class="band"><div class="wrap"><div class="head"><h1>Site stats</h1><label>Period <select id="days"><option value="1">Today and yesterday</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></label></div><div id="cfgmsg"></div><div id="stats"><p class="meta">Loading…</p></div></div></section>` }));
+
 // Community
 add("/community/", layout({ path: "/community/", title: "Community | BuddySurf", desc: "The latest community surfboard reviews and comments on BuddySurf.",
   body: `<section class="band"><div class="wrap"><h1>Community</h1><div id="cfgmsg"></div>
@@ -292,5 +295,5 @@ fs.writeFileSync(path.join(out, "styles.css"), fs.readFileSync(path.join(root, "
 fs.writeFileSync(path.join(out, "config.js"), `window.BS_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "https://dglgyedsmqfdyggcdcfj.supabase.co", supabaseKey: process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnbGd5ZWRzbXFmZHlnZ2NkY2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNTE1MTksImV4cCI6MjExMTgyNzUxOX0.OT_dEiovKEK-vjwAYklcPOmjbVSRgiAz4MZ2wudGFiw", google: process.env.GOOGLE_AUTH === "true", boards: boards.map(b => ({ id: b.id, name: b.name })) }).replace(/</g, "\\u003c")};`);
 const indexable = pages.filter(([p, h]) => !h.includes('name="robots" content="noindex"')).map(([p]) => p);
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `<url><loc>${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nDisallow: /account/\nDisallow: /moderate/\nDisallow: /login/\nSitemap: ${url("/sitemap.xml")}\n`);
+fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nDisallow: /account/\nDisallow: /moderate/\nDisallow: /stats/\nDisallow: /login/\nSitemap: ${url("/sitemap.xml")}\n`);
 console.log(`Built ${pages.length} pages into dist/ for ${SITE}`);
