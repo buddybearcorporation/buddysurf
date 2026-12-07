@@ -11,6 +11,32 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, +v || 0));
 const boardName = id => (CFG.boards || []).find(b => b.id === id)?.name;
 const page = location.pathname;
 
+// ---------- analytics (cookie-free, first-party, stored in Supabase) ----------
+// No cookies or personal data: a random id in sessionStorage groups one tab's page views into a visit.
+// Skipped for Do Not Track / Global Privacy Control, local previews, and browsers of moderators.
+const NOTRACK = "bs-notrack";
+const trackOK = (() => { try {
+  return !!CFG.supabaseUrl && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl
+    && !localStorage.getItem(NOTRACK) && !/^\/(moderate|stats)\//.test(page);
+} catch (e) { return false; } })();
+const SID = (() => { try { let v = sessionStorage.getItem("bs-sid"); if (!v) sessionStorage.setItem("bs-sid", v = Math.random().toString(36).slice(2, 12)); return v; } catch (e) { return null; } })();
+const DEVICE = /iPad|Tablet/i.test(navigator.userAgent) ? "tablet" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop";
+function track(name, extra = {}) {
+  if (!trackOK) return;
+  const body = { name, path: page.slice(0, 200), sid: SID, device: DEVICE, ...extra };
+  for (const [k, n] of [["board", 80], ["q", 60], ["ref", 100]]) if (body[k] != null) body[k] = String(body[k]).slice(0, n);
+  fetch(CFG.supabaseUrl + "/rest/v1/events", { method: "POST", keepalive: true,
+    headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(body) }).catch(() => { });
+}
+(() => {
+  let ref = null; try { const r = new URL(document.referrer); if (r.hostname !== location.hostname) ref = r.hostname.replace(/^www\./, ""); } catch (e) { }
+  const utm = new URLSearchParams(location.search).get("utm_source"); if (utm) ref = utm;
+  track("pageview", ref ? { ref } : {});
+  const bm = page.match(/^\/boards\/([^/]+)\/$/); if (bm) track("board_view", { board: bm[1] });
+  if (page.startsWith("/board/")) { const id = new URLSearchParams(location.search).get("id"); if (id) track("board_view", { board: "c:" + id }); }
+})();
+
 // ---------- Supabase (optional until configured) ----------
 let sb = null, session = null, profile = null;
 const ready = (async () => {
@@ -28,6 +54,7 @@ const ready = (async () => {
 })();
 async function loadProfile() {
   const { data } = await sb.from("profiles").select("id,display_name,height,weight,home_break,is_moderator").eq("id", session.user.id).maybeSingle();
+  if (data?.is_moderator) try { localStorage.setItem(NOTRACK, "1"); } catch (e) { }
   profile = data;
 }
 const offline = () => `<div class="msg">Accounts and community posts aren't switched on yet. They'll appear here once the site is connected to its database.</div>`;
@@ -41,7 +68,7 @@ const POSTCOLS = "id,kind,board_id,data,photos,status,note,created_at,user_id,pr
 function renderAuthSlot() {
   const el = $("#authslot"); if (!el) return;
   if (!session) { el.innerHTML = `<a href="/login/?next=${encodeURIComponent(location.pathname + location.search)}" class="signin">Sign in</a>`; return; }
-  el.innerHTML = `${profile?.is_moderator ? '<a href="/moderate/">Moderate</a>' : ""}<a href="/account/" class="signin"></a>`;
+  el.innerHTML = `${profile?.is_moderator ? '<a href="/moderate/">Moderate</a><a href="/stats/">Stats</a>' : ""}<a href="/account/" class="signin"></a>`;
   $("a.signin", el).textContent = profile?.display_name || "Your account";
 }
 
@@ -55,6 +82,7 @@ function initSave() {
     const id = b.dataset.save; SAVED = SAVED.includes(id) ? SAVED.filter(x => x !== id) : [id, ...SAVED];
     try { localStorage.setItem(SAVEKEY, JSON.stringify(SAVED)); } catch (e) { }
     const on = SAVED.includes(id); b.setAttribute("aria-pressed", on); b.textContent = on ? "Saved" : "Save board";
+    if (on) track("save_board", { board: id });
   });
 }
 function savedList(el) {
@@ -80,9 +108,11 @@ function initFilters() {
     cards.forEach(c => c.hidden = true); show.sort(cmp).forEach(c => { c.hidden = false; res.appendChild(c); });
     $("#count").textContent = `${show.length} review${show.length === 1 ? "" : "s"}`; $("#none").hidden = !!show.length;
   };
-  $$(".chip").forEach(c => c.addEventListener("click", () => { st.type = c.dataset.type; $$(".chip").forEach(b => b.setAttribute("aria-pressed", b === c)); apply(); }));
-  $("#q").addEventListener("input", e => { st.q = e.target.value.toLowerCase().trim(); apply(); });
-  ["len", "lvl", "wave", "sort"].forEach(k => $("#" + k).addEventListener("change", e => { st[k] = e.target.value; apply(); }));
+  let qt = null; const logQ = () => { clearTimeout(qt); qt = null; if (st.q.length >= 2) track("search", { q: st.q }); };
+  $$(".chip").forEach(c => c.addEventListener("click", () => { st.type = c.dataset.type; $$(".chip").forEach(b => b.setAttribute("aria-pressed", b === c)); apply(); track("filter", { q: "type:" + st.type }); }));
+  $("#q").addEventListener("input", e => { st.q = e.target.value.toLowerCase().trim(); apply(); clearTimeout(qt); qt = setTimeout(logQ, 1500); });
+  $("#q").addEventListener("blur", () => { if (qt) logQ(); });
+  ["len", "lvl", "wave", "sort"].forEach(k => $("#" + k).addEventListener("change", e => { st[k] = e.target.value; apply(); if (e.target.value) track("filter", { q: k + ":" + e.target.value }); }));
 }
 
 // ---------- community scores on cards ----------
@@ -121,6 +151,7 @@ async function boardCommunity(boardId, el) {
     if (!session) { location.href = "/login/?next=" + encodeURIComponent(location.pathname); return; }
     if (!t) { m.textContent = "Write something first."; return; }
     const { error } = await sb.from("posts").insert({ kind: "comment", board_id: boardId, data: { text: t.slice(0, 1000) } });
+    if (!error) track("comment_submitted", { board: boardId });
     m.textContent = error ? "That didn't go through. Please try again." : "Thanks! Your comment is waiting for moderation. You can follow it on your account page.";
     if (!error) f.reset();
   });
@@ -168,6 +199,7 @@ function authForm(onDone) {
       const name = val("name"); if (!name) return msg("Pick a display name. It's shown on your reviews.");
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: back } });
       if (error) return msg(error.message);
+      track("signup");
       if (!data.session) return msg("Check your email to confirm your account, then come back here.", true);
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -272,6 +304,7 @@ function reviewPage() {
       btn.textContent = "Sending…";
       const { error } = await sb.from("posts").insert({ kind: isNew ? "board" : "review", board_id: isNew ? null : d.board, data, photos });
       if (error) throw error;
+      track(isNew ? "board_submitted" : "review_submitted", isNew ? {} : { board: d.board });
       f.innerHTML = `<div class="msg ok"><b>Thanks!</b> Your ${isNew ? "board" : "review"} is waiting for moderation, usually within a day. You can follow it on <a href="/account/">your account page</a>.</div>`;
     } catch (ex) { console.error(ex); say("That didn't go through. Check your connection and try again."); btn.disabled = false; btn.textContent = "Send for moderation"; }
   });
@@ -304,6 +337,30 @@ async function moderatePage() {
     box.innerHTML = error ? `<p class="msg">Couldn't update: ${esc(error.message)}</p>` : `<p class="meta">${b.dataset.act === "approved" ? "Approved" : "Not approved"}.</p>`; });
 }
 
+// ---------- site stats (moderators) ----------
+async function statsPage() {
+  const el = $("#stats"); if (!sb) { el.innerHTML = offline(); return; }
+  if (!session) { location.href = "/login/?next=/stats/"; return; }
+  if (!profile?.is_moderator) { el.innerHTML = '<p class="msg">This page is for BuddySurf moderators.</p>'; return; }
+  const sel = $("#days"), num = n => (+n || 0).toLocaleString();
+  const list = (rows, label = x => esc(x)) => { const max = Math.max(1, ...rows.map(r => r.n));
+    return rows.length ? rows.map(r => `<div class="bar"><span>${label(r.k)}</span><i><b style="width:${(100 * r.n / max).toFixed(1)}%"></b></i><span>${num(r.n)}</span></div>`).join("") : '<p class="meta">Nothing yet.</p>'; };
+  const bname = id => id?.startsWith("c:") ? "Community board" : esc(boardName(id) || id);
+  const draw = async () => {
+    el.innerHTML = '<p class="meta">Loading…</p>';
+    const { data: s, error } = await sb.rpc("site_stats", { days: +sel.value });
+    if (error) { el.innerHTML = `<p class="msg">Couldn't load stats: ${esc(error.message)}</p>`; return; }
+    const ev = s.events || {}, dmax = Math.max(1, ...s.daily.map(d => d.views));
+    const tiles = [["Page views", s.pageviews], ["Visits", s.visits], ["Board views", ev.board_view], ["Searches", ev.search], ["Reviews sent", (ev.review_submitted || 0) + (ev.board_submitted || 0)], ["Comments sent", ev.comment_submitted], ["Sign-ups", ev.signup], ["Boards saved", ev.save_board]];
+    el.innerHTML = `<div class="tiles">${tiles.map(([t, n]) => `<div><b>${num(n)}</b><span>${t}</span></div>`).join("")}</div>
+      <h2>Page views by day</h2><div class="days">${s.daily.length ? s.daily.map(d => `<i title="${esc(d.day)}: ${d.views} views, ${d.visits} visits" style="height:${(100 * d.views / dmax).toFixed(1)}%"></i>`).join("") : '<p class="meta">No visits yet.</p>'}</div>
+      <div class="scols"><div><h3>Top pages</h3>${list(s.pages)}</div><div><h3>Top boards</h3>${list(s.boards, bname)}</div>
+      <div><h3>Where visitors come from</h3>${list(s.refs)}</div><div><h3>Searches</h3>${list(s.searches)}</div></div>
+      <p class="meta">Devices: ${Object.entries(s.devices || {}).map(([k, n]) => `${esc(k)} ${num(n)}`).join(", ") || "none yet"}. Visits count browser tabs, not people. Visitors with Do Not Track on, and your own browser once you've signed in as a moderator, aren't counted.</p>`;
+  };
+  sel.addEventListener("change", draw); draw();
+}
+
 // ---------- boot ----------
 initSave(); initFilters();
 ready.then(() => {
@@ -316,4 +373,5 @@ ready.then(() => {
   if (page.startsWith("/review/")) reviewPage();
   if (page.startsWith("/community/")) communityPage();
   if (page.startsWith("/moderate/")) moderatePage();
+  if (page.startsWith("/stats/")) statsPage();
 });

@@ -53,3 +53,9 @@ The strip under the header (`public/surf.js`) shows wave height, swell period an
 - Tides: [NOAA CO-OPS](https://api.tidesandcurrents.noaa.gov/api/prod/) predictions, free and public domain. Stations: Santa Barbara 9411340, Santa Monica 9410840, Los Angeles 9410660, La Jolla 9410230.
 - NOAA NDBC buoys aren't used: their data files don't allow browser requests (no CORS).
 - To change the breaks, edit the `BREAKS` list at the top of `public/surf.js`.
+
+## Analytics
+
+BuddySurf counts its own visits, with no cookies and no outside service. `public/app.js` records page views, board views, searches, filters, saved boards, reviews, comments and sign-ups into the Supabase `events` table (set up by `supabase/analytics.sql`). No IP addresses or personal details are stored, and visitors with Do Not Track or Global Privacy Control turned on aren't counted.
+
+Moderators see the numbers at `/stats/` (a **Stats** link appears in the header). Your own browser stops being counted once you sign in as a moderator.
