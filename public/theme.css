@@ -84,6 +84,13 @@ fieldset.newboard{border-radius:var(--radius);border-width:1.5px}
 .stat.rejected{color:#c62828;border-color:#c62828}
 .cbox{border-top:1px solid var(--line)}
 
+/* boards by brand */
+.brandnav a,.mini,.model{border-width:1px;border-radius:var(--radius)}
+.mini{border-width:1.5px}
+.brandnav a:hover{box-shadow:0 10px 24px #0b63f61a}
+.brandnav b,.mini h4{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em}
+.hero-rack{border-radius:var(--radius);background:linear-gradient(180deg,#fff 0%,#fff 82%,var(--ice) 82%,var(--ice) 100%)}
+
 /* conditions strip */
 .cond{background:#111318;color:#fff;border-bottom:1px solid #ffffff14}
 .cond-c{border-radius:10px;background:#ffffff0a;border-color:#ffffff14}
