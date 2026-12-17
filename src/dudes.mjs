@@ -17,7 +17,6 @@ export async function dudesPages({ root, add: addPage, layout, esc, url, NAV, pa
   if (NAV && !NAV.some(([h]) => h === "/dudes/")) { const i = NAV.findIndex(([h]) => h === "/shapers/"); NAV.splice(i + 1, 0, ["/dudes/", "Dude of the Day"]); }
   const add = (p, html) => addPage(p, html.replace("</head>", '<link rel="stylesheet" href="/dudes.css">\n</head>'));
 
-  const FICTION = `<p class="fiction" role="note"><b>Fiction.</b> Dude of the Day is satire. These people don't exist, the interviews are made up, and the portraits are AI-generated. Any resemblance to a real surfer is a coincidence.</p>`;
   const crew = k => CREW[k]?.name || "the BuddySurf crew";
   const pic = (d, sm, eager) => `<img class="dpic" src="/img/dudes/${d.id}${sm ? "-sm" : ""}.jpg" alt="AI-generated portrait of ${esc(d.name)}, a fictional surfer" width="${sm ? 256 : 512}" height="${sm ? 320 : 640}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   const card = (d, i) => `<a class="card dcard" href="/dudes/${d.id}/" data-n="${i}">${pic(d, true)}<span class="tag">${esc(d.region)}</span><h3>${esc(d.name)}</h3><div class="meta">${d.age}, ${esc(d.spot)}</div><p>“${esc(d.pull)}”</p></a>`;
@@ -28,7 +27,7 @@ export async function dudesPages({ root, add: addPage, layout, esc, url, NAV, pa
   add("/dudes/", layout({ path: "/dudes/", title: "Dude of the Day: interviews with surfers who don't exist | BuddySurf",
     desc: "A new fictional surfer every day: deadpan, completely serious interviews with invented characters from breaks around the world. Satire.",
     body: `<section class="band"><div class="wrap"><h1>Dude of the Day</h1>
-    <p class="lede dlede">Every day, one surfer, one serious conversation. Our crew sat down with twelve people from breaks around the world and asked them about their lives in the water. None of them are real.</p>${FICTION}
+    <p class="lede dlede">Every day, one surfer, one serious conversation. Our crew sat down with twelve people from breaks around the world and asked them about their lives in the water.</p>
     <div data-dotd>${DUDES.map((d, i) => feature(d, i, "h2", true)).join("")}</div></div></section>
     <div class="stripes" aria-hidden="true"></div>
     <section class="band"><div class="wrap"><h2>All twelve dudes</h2><div class="grid dgrid">${DUDES.map(card).join("")}</div></div></section>${PICK}` }));
@@ -40,12 +39,11 @@ export async function dudesPages({ root, add: addPage, layout, esc, url, NAV, pa
       image: `/img/dudes/${d.id}.jpg`,
       body: `<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/dudes/">Dude of the Day</a> › ${esc(d.name)}</nav>
       <article class="dint">
-        <div class="dhead"><figure>${pic(d, false, true)}<figcaption class="meta">${esc(d.caption)} AI-generated image.</figcaption></figure>
+        <div class="dhead"><figure>${pic(d, false, true)}<figcaption class="meta">${esc(d.caption)}</figcaption></figure>
         <div><span class="kicker">Dude of the Day · ${esc(d.region)}</span><h1>${esc(d.title)}</h1><p class="dname">${esc(d.name)}, ${d.age}</p>
         <p class="lede">${esc(d.standfirst)}</p>
         <dl class="dfacts"><div><dt>Home break</dt><dd>${esc(d.spot)}</dd></div><div><dt>Board</dt><dd>${esc(d.board)}</dd></div><div><dt>Record</dt><dd>${esc(d.since)}</dd></div></dl>
         <p class="meta">Interview by ${esc(crew(d.by))}. Edited for length and clarity.</p></div></div>
-        ${FICTION}
         <div class="qa">${d.qa.map(([q, a], k) => `<p class="q">${esc(q)}</p><p class="a">${esc(a)}</p>${k === Math.floor(d.qa.length / 2) - 1 ? `<blockquote class="dpull">“${esc(d.pull)}”</blockquote>` : ""}`).join("")}</div>
         <nav class="pn" aria-label="More dudes"><a href="/dudes/${prev.id}/">‹ ${esc(prev.name)}</a><a href="/dudes/">All twelve</a><a href="/dudes/${next.id}/">${esc(next.name)} ›</a></nav>
       </article></div></section>` }));
@@ -55,5 +53,5 @@ export async function dudesPages({ root, add: addPage, layout, esc, url, NAV, pa
   const home = pages.find(([p]) => p === "/");
   if (home) home[1] = home[1].replace("</head>", '<link rel="stylesheet" href="/dudes.css">\n</head>').replace("</main>",
     `<section class="band dhome" aria-label="Dude of the Day"><div class="wrap"><div data-dotd>${DUDES.map((d, i) => feature(d, i, "h2")).join("")}</div>
-    <p class="note">Dude of the Day is fiction: invented people, made-up interviews, AI-generated portraits. <a href="/dudes/">Meet all twelve</a>.</p></div></section>${PICK}</main>`);
+    <p class="note"><a href="/dudes/">Meet all twelve dudes</a>.</p></div></section>${PICK}</main>`);
 }
