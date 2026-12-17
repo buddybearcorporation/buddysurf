@@ -1,0 +1,86 @@
+// Dude of the Day: fictional interviews. Every person here is invented.
+export default [
+{
+  id: "wade-tollefson",
+  name: "Wade Tollefson",
+  age: 54,
+  spot: "Playa Tortuga, Rivas, Nicaragua",
+  region: "Central America",
+  board: "6'10\" single fin he shaped from a door",
+  since: "Surfing since 1983. In Nicaragua since 1998, temporarily.",
+  by: "Miguel",
+  title: "The last free man on Playa Tortuga",
+  standfirst: "Wade Tollefson left Bakersfield in 1998 for what he called a two-week trip. Twenty-eight years later he runs a six-bed hostel, an unlicensed water taxi and, by his own account, the lineup. We met him at the hostel, where he asked us to keep the recorder below the table.",
+  pull: "I'm not hiding from anybody. I'm just very hard to find on purpose.",
+  caption: "Wade outside the Tortuga Lodge, which he notes is \"technically a residence.\"",
+  qa: [
+    ["People in town call you the Mayor. Is that an official title?", "No. Nicaragua has an actual mayor, and he and I have an understanding. My title is informal. It's more of a job. Somebody has to tell the Germans where to park."],
+    ["How did you first end up here?", "I came down in '98 with a guy named Corky to surf for two weeks. Corky went home. I had some paperwork issues back in Kern County that were easier to resolve by not resolving them. So I stayed. I'd say it worked out for everybody, especially Kern County."],
+    ["What kind of paperwork issues?", "Administrative. I'd rather not get into it. There are three open matters across two countries and none of them are violent. One of them is about a boat that was, at the time, arguably mine."],
+    ["Describe the wave for someone who has never seen it.", "It's a left over a lava reef that breaks best on a mid-tide push with a south-southwest swell and an offshore that comes in around 6:40 in the morning and leaves around 9:15. I know that because I've watched it come and go about nine thousand times. It is the best wave in Central America, and I mean that as a warning."],
+    ["You're known for being protective of the lineup. Some visitors describe it as hostile.", "I'm not hostile. I'm informative. When a guy paddles out on a rental and sits inside me, I explain the situation to him. Sometimes I explain it loudly because of the wind. I have a system. There are six spots in the lineup and I am all of them until about 8:30."],
+    ["Is that fair to locals?", "I am a local. I've been here longer than the road. The kids here surf better than me now and they get every wave they want. It's the guys from Denver with the drone I have an issue with. Nobody needs to see their own cutback from above. That's between you and God."],
+    ["You've been banned from two surf camps up the coast. What happened?", "One of them I don't remember. The other was a misunderstanding about a chicken. I want to be clear that the chicken was fine and is still alive. Her name is Dolores and she lives here now."],
+    ["Have you ever thought about going back to the States?", "Every day. Then I paddle out and it's glassy and there are pelicans and I think, if I go back, who's going to be here? Corky? Corky's a dentist in Fresno now. Corky has a Peloton."],
+    ["What's the board you're riding?", "It's a six-ten single fin I shaped out of a door from the old customs office in 2004. The door was being thrown away. It's hollow, so it floats like a dream, and on the deck you can still read the word PRIVADO, which I think is appropriate."],
+    ["The hostel has no reviews online. Is that intentional?", "Very. Reviews bring people, and people bring reviews. It's a loop. You want to stay here, you find out about it the way everybody did, which is you get lost and somebody's cousin brings you."],
+    ["Last question. What would you tell a young surfer who wants to live like you?", "Don't. Get a job, get a 401(k), come down twice a year and tip well. This life isn't for everybody. Honestly it's barely for me. But the wave's good. Don't write the name of the beach."],
+    ["We already wrote the name of the beach.", "Then I'd change your name too."]
+  ]
+},
+{
+  id: "sloane-whitaker",
+  name: "Sloane Whitaker-Bellamy",
+  age: 22,
+  spot: "First Point, Malibu, California",
+  region: "California",
+  board: "9'6\" noserider, one of eleven",
+  since: "Surfing since a private lesson at age 4.",
+  by: "Sandy",
+  title: "Old money, new wave",
+  standfirst: "Sloane Whitaker-Bellamy grew up three houses from First Point, learned to surf from a coach her father hired away from a national team, and recently launched a podcast about humility. She met us on the beach because, she said, the house was \"being photographed.\"",
+  pull: "People think it's easy for me. They don't see the 5 a.m. wake-ups. My driver doesn't even start until six.",
+  caption: "Sloane on the beach below the house, between a session and a fitting.",
+  qa: [
+    ["When did you start surfing?", "I was four. My dad's friend from the fund had a guy, and the guy had a guy, and that guy was an Olympic coach for, I want to say, Brazil? Or Portugal. Somewhere that's very passionate about the ocean. He lived with us for two summers."],
+    ["What's it like surfing a famous, crowded wave like Malibu?", "Honestly it's hard. People don't understand how crowded it is. On a good day there are, like, sixty people out, and only like four of them are people I know. You have to really respect the line-up. I always say thank you when somebody gets out of my way."],
+    ["Do people get out of your way?", "I think it's more that we have a mutual respect. Also my surf coach paddles next to me and kind of creates a lane. He calls it 'the corridor.' It's not a rule, it's just a vibe."],
+    ["How many boards do you own?", "Of my own? Eleven. I keep them at the house and four at the beach club, and there's a 9'2\" in Montauk that's a whole story. I name them after feelings. My favourite is called Grateful. My second favourite is called Enough, which is funny because it's the ninth one."],
+    ["Your podcast is called Humble Tide. What's it about?", "It's about staying grounded. Every episode I sit down with someone who's been through something real, like a breakup or a bad review, and we talk about what the ocean taught them. We record on the boat because the acoustics are better and it keeps me close to the water."],
+    ["What has the ocean taught you?", "That nobody owns it. Which I actually said to the Coastal Commission last year when we were trying to extend the deck. They didn't really engage with the metaphor."],
+    ["Do you compete?", "I did a few contests, but I didn't love the judging. It's very subjective. I placed fourth once in a heat of four and my coach filed a formal letter. Not because of the result. Because of the energy."],
+    ["Who are your surf heroes?", "Honestly, my mom. She doesn't surf, but she taught me to go after what I want and to always be the first one out. Also she paid for the coach. I'd say she's the most influential person in my surfing by far."],
+    ["Is there anything about surfing that frustrates you?", "Localism. I really think it's the biggest problem in surf culture. Some of these old guys out here act like they own the place. It's like, I've lived here my whole life too. My family's been on this beach since 1961. We were here before the parking."],
+    ["What's next for you?", "I'm launching a capsule collection of wetsuits made from reclaimed yacht sails. It's about circularity. Each one is $1,400 and comes with a handwritten note from me about the importance of slowing down."],
+    ["Last one. Describe your perfect day.", "Dawn patrol, just me and the corridor. Acai on the deck. Then I'd like to do something for other people. Maybe teach a kid to surf. A real kid, from far away. Like Calabasas."]
+  ]
+},
+{
+  id: "dougie-prell",
+  name: "Doug \"Dougie\" Prell",
+  age: 61,
+  spot: "An undisclosed beach in Northern California",
+  region: "California",
+  board: "Unnamed 7'4\" he will not discuss",
+  since: "Surfing since 1974. Has not missed a winter.",
+  by: "Sandy",
+  title: "The man who won't tell you anything",
+  standfirst: "Doug Prell has surfed the same cold, sharky stretch of Northern California coast since the Nixon administration. He agreed to this interview on three conditions: no beach name, no board brand, and no use of the word \"stoke.\" He arrived forty minutes early and watched us park.",
+  pull: "I don't have a home break. I have a break that has me.",
+  caption: "Doug at a beach he asked us to describe only as \"a beach.\"",
+  qa: [
+    ["Thanks for doing this. We know you don't do a lot of press.", "I don't do any press. This isn't press. You're a guy with a phone in a car. I'm only here because you were going to write about the place anyway and I'd rather you got it wrong on purpose."],
+    ["How long have you surfed here?", "Fifty-two years. I started when wetsuits were a rumour. We surfed in wool sweaters and resentment."],
+    ["What's the wave like?", "Cold. Next question."],
+    ["Can you say anything more?", "It's a right. Maybe a left. Depends who's asking. It breaks on swells I won't describe from a direction I won't confirm. The fog comes in at noon and takes the tourists with it. That's all you get."],
+    ["You don't wear a leash. Why?", "A leash is a contract between you and your mistakes. I don't sign contracts. If I fall, I swim. I swim, I think about what I did. That's how a man learns. The kids today, their board comes back to them like a dog. Nothing comes back to me. Nothing ever has."],
+    ["You're known for not liking photographers.", "I don't dislike photographers. I dislike photographs. A good wave happens once. A photo makes it happen forever to people who weren't there. It's theft from the ocean. Also the guy last year was standing on my truck."],
+    ["How has surfing changed in fifty years?", "Everything is easier and everybody is worse. The boards are better, the suits are warmer, the forecasts are accurate to the half hour, and nobody can read the water anymore. I see guys out here checking their watch to see if they're having fun."],
+    ["Do you use surf forecasts?", "I look at the bird situation. Pelicans low, swell's coming. Gulls on the parking lot, it's flat or there's a sandwich. I've been right about the birds more times than the computer. I've also been wrong. I don't keep track. Keeping track is for people who need to be right."],
+    ["What do you think of wave pools?", "I think if you want to ride a machine you should get a job at a factory. At least they'd pay you."],
+    ["Your board has no logo, no shaper signature, nothing. Who made it?", "Somebody who knows how to keep his mouth shut."],
+    ["What would you say to a beginner who wants to surf here?", "There are lovely beginner waves two hours south. They have a taco stand and a lifeguard named Tyler. Go there. Have a beautiful life. Send a postcard. Don't put the beach on it."],
+    ["Anything else you'd like readers to know?", "Yeah. It was flat today. It's always flat here. It's a terrible spot, it's cold, the sharks are huge, and the parking is a nightmare. Print that part in big letters."]
+  ]
+}
+];

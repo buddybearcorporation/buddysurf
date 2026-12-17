@@ -334,6 +334,7 @@ add("/404.html", layout({ path: "/404.html", title: "Wipeout: page not found | B
   body: `<section class="band"><div class="wrap"><h1>Wipeout</h1><p>That page washed away. Try the <a href="/boards/">board reviews</a> or the <a href="/">home page</a>.</p></div></section>` }));
 
 await (await import("./travel.mjs")).travelPages({ root, add, layout, esc, url, NAV, pages });
+await (await import("./dudes.mjs")).dudesPages({ root, add, layout, esc, url, NAV, pages });
 
 // ---------- write ----------
 fs.rmSync(out, { recursive: true, force: true });
