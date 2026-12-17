@@ -3,6 +3,7 @@
   "id": "walden-mega-magic",
   "real": true,
   "name": "Walden Mega Magic 9'0\"",
+  "brand": "walden",
   "shaper": "Steve Walden, built by Surftech",
   "type": "Longboard",
   "shape": [
@@ -83,6 +84,7 @@
   "id": "walden-mega-magic-8",
   "real": true,
   "name": "Walden Mega Magic 8'0\"",
+  "brand": "walden",
   "shaper": "Steve Walden, built by Surftech",
   "type": "Mid-length",
   "shape": [
@@ -154,6 +156,7 @@
   "id": "aipa-big-brother-sting-9",
   "real": true,
   "name": "Aipa Big Brother Sting 9'0\"",
+  "brand": "aipa",
   "shaper": "Ben and Duke Aipa, built by Surftech",
   "type": "Longboard",
   "shape": [
@@ -226,6 +229,7 @@
   "id": "aipa-big-boy-sting-8-4",
   "real": true,
   "name": "Aipa Big Boy Sting 8'4\"",
+  "brand": "aipa",
   "shaper": "Ben and Duke Aipa, built by Surftech",
   "type": "Mid-length",
   "shape": [
@@ -294,6 +298,7 @@
   "id": "aipa-big-boy-sting-8",
   "real": true,
   "name": "Aipa Big Boy Sting 8'0\"",
+  "brand": "aipa",
   "shaper": "Ben and Duke Aipa, built by Surftech",
   "type": "Mid-length",
   "shape": [
@@ -360,6 +365,7 @@
   "id": "lopez-glider-twin-9",
   "real": true,
   "name": "Lopez Glider Twin 9'0\"",
+  "brand": "gerry-lopez",
   "shaper": "Gerry Lopez, built by Surftech",
   "type": "Longboard",
   "shape": [
@@ -427,6 +433,7 @@
   "id": "lopez-glider-9-6",
   "real": true,
   "name": "Lopez Glider 9'6\"",
+  "brand": "gerry-lopez",
   "shaper": "Gerry Lopez, built by Surftech",
   "type": "Longboard",
   "shape": [
@@ -495,6 +502,7 @@
   "id": "takayama-in-the-pink-8-6",
   "real": true,
   "name": "Takayama In The Pink 8'6\"",
+  "brand": "takayama",
   "shaper": "Donald Takayama, built by Surftech",
   "type": "Longboard",
   "shape": [
@@ -562,6 +570,7 @@
   "id": "andreini-vaquero-8-2",
   "real": true,
   "name": "Andreini Vaquero 8'2\"",
+  "brand": "andreini",
   "shaper": "Marc Andreini",
   "type": "Mid-length",
   "shape": [
@@ -637,6 +646,7 @@
   "id": "andreini-spoon-9-4",
   "real": true,
   "name": "Andreini Spoon 9'4\"",
+  "brand": "andreini",
   "shaper": "Marc Andreini",
   "type": "Longboard",
   "shape": [
@@ -716,6 +726,7 @@
   "id": "grant-noble-combination-9-6",
   "real": true,
   "name": "Grant Noble Combination 9'6\"",
+  "brand": "grant-noble",
   "shaper": "Grant Noble",
   "type": "Longboard",
   "shape": [
@@ -787,6 +798,7 @@
   "id": "harbour-san-o-10",
   "real": true,
   "name": "Harbour San-O 10'0\"",
+  "brand": "harbour",
   "shaper": "Rich Harbour, built by Surftech",
   "type": "Longboard",
   "shape": [
@@ -864,6 +876,7 @@
   "real": true,
   "desk": true,
   "name": "Catch Surf Odysea Log 8'0\"",
+  "brand": "catch-surf",
   "shaper": "Catch Surf",
   "type": "Longboard",
   "shape": [
@@ -930,6 +943,7 @@
   "id": "cj-nelson-outlier-8-6",
   "real": true,
   "name": "CJ Nelson Outlier 8'6\"",
+  "brand": "cj-nelson",
   "shaper": "CJ Nelson Designs, Thunderbolt Red",
   "type": "Mid-length",
   "shape": [
@@ -1001,6 +1015,7 @@
   "id": "becker-mike-gee-9",
   "real": true,
   "name": "Becker Mike Gee 9'0\"",
+  "brand": "becker",
   "shaper": "Becker Surfboards",
   "type": "Longboard",
   "shape": [

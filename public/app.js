@@ -95,7 +95,7 @@ function savedList(el) {
 function initFilters() {
   const res = $("#results"); if (!res) return;
   const st = { type: "All", q: "", len: "", lvl: "", wave: "", sort: "top" };
-  const cards = $$(".card", res);
+  const cards = $$(".card[data-id]", res);
   const apply = () => {
     const show = cards.filter(c => {
       const d = c.dataset, L = +d.len, [l0, l1] = d.lv.split(",").map(Number), [w0, w1] = d.wv.split(",").map(Number);
@@ -105,7 +105,10 @@ function initFilters() {
         && (!st.wave || (st.wave === "small" ? w0 <= 2 : st.wave === "mid" ? w0 <= 5 && w1 >= 3 : w1 >= 6));
     });
     const cmp = st.sort === "top" ? (a, b) => b.dataset.rating - a.dataset.rating : st.sort === "name" ? (a, b) => a.dataset.name.localeCompare(b.dataset.name) : (a, b) => b.dataset.date.localeCompare(a.dataset.date);
-    cards.forEach(c => c.hidden = true); show.sort(cmp).forEach(c => { c.hidden = false; res.appendChild(c); });
+    const filtering = !!(st.type !== "All" || st.q || st.len || st.lvl || st.wave);
+    cards.forEach(c => c.hidden = true); show.sort(cmp).forEach(c => { c.hidden = false; c.parentNode.appendChild(c); });
+    res.classList.toggle("filtering", filtering);
+    $$(".brand", res).forEach(s => { s.hidden = filtering && !s.querySelector(".card[data-id]:not([hidden])"); });
     $("#count").textContent = `${show.length} review${show.length === 1 ? "" : "s"}`; $("#none").hidden = !!show.length;
   };
   let qt = null; const logQ = () => { clearTimeout(qt); qt = null; if (st.q.length >= 2) track("search", { q: st.q }); };

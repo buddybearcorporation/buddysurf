@@ -1,0 +1,1277 @@
+[
+ {
+  "slug": "aipa",
+  "name": "Aipa",
+  "origin": "Oahu, Hawaii",
+  "builtBy": "Built under licence by Surftech",
+  "site": [
+   "aipasurf.com",
+   "https://aipasurf.com"
+  ],
+  "tagline": "Ben Aipa's sting outlines, carried on by his son Duke.",
+  "about": [
+   "Ben Aipa is one of the most influential shapers to come out of Hawaii. His sting outline, with a step in the rail ahead of a narrow tail, changed how boards turned in the 1970s, and the Aipa label is now run by his son Duke. Surftech builds the range in several constructions, from Tuflite and Fusion-HD for the bigger boards to Dual-Core and carbon for the performance shortboards.",
+   "For BuddySurf readers the interesting end of the range is the big-guy boards. The Big Brother Sting and Big Boy Sting put real volume under heavier surfers without turning into barges, and they are the two Aipa models the crew has ridden. The rest of the catalogue leans toward high-performance shortboards and fish."
+  ],
+  "catalog": [
+   {
+    "model": "Big Brother Sting",
+    "type": "Longboard",
+    "about": "Ben Aipa's staple longboard: thick through the centre with a foiled rail, wide up front for stability and narrowed at the tail so it still turns.",
+    "sizes": [
+     "8'0\" x 22.75\" x 3.38\" · 68.7 L",
+     "9'0\" x 23.5\" x 3.88\" · 91.3 L",
+     "10'0\" x 23.38\" x 4.25\" · 110.7 L"
+    ],
+    "construction": "Tuflite",
+    "photo": {
+     "file": "catalog/aipa-big-brother-sting.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/big-brother-sting-tuflite"
+    ],
+    "reviews": [
+     "aipa-big-brother-sting-9"
+    ]
+   },
+   {
+    "model": "Big Boy Sting",
+    "type": "Mid-length",
+    "about": "Designed in the late 1990s for surfers over about 210 lb who want shortboard-style turns, with a swallow tail and a 4+1 fin setup.",
+    "sizes": [
+     "6'0\" x 20\" x 2 7/8\" · 36.2 L",
+     "6'4\" x 21\" x 3\" · 41.8 L",
+     "6'8\" x 22\" x 3 1/8\" · 47.9 L",
+     "7'0\" x 23.25\" x 3.5\" · 59.5 L"
+    ],
+    "moreSizes": true,
+    "construction": "Fusion-HD",
+    "fins": "4+1, FCS II or Futures",
+    "photo": {
+     "file": "catalog/aipa-big-boy-sting-fusion.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/big-boy-sting"
+    ],
+    "reviews": [
+     "aipa-big-boy-sting-8-4",
+     "aipa-big-boy-sting-8"
+    ]
+   },
+   {
+    "model": "Modern Swallow",
+    "type": "Fish",
+    "about": "A swallow-tail step-down built for flow and rail-to-rail surfing, with enough volume to make catching waves easy.",
+    "sizes": [
+     "6'6\" x 19.75\" x 2.87\" · 39 L",
+     "7'0\" x 20.5\" x 3.01\" · 45.5 L",
+     "7'6\" x 21.25\" x 3.25\" · 54.5 L"
+    ],
+    "moreSizes": true,
+    "photo": {
+     "file": "catalog/aipa-modern-swallow.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/modern-swallow"
+    ]
+   },
+   {
+    "model": "Bone Fish",
+    "type": "Fish",
+    "about": "Aipa's take on a performance fish: tighter curves and a hyper-reactive feel for punchy shorebreak and reef.",
+    "sizes": [
+     "5'2\" x 18.4\" x 2.25\" · 23.3 L",
+     "5'8\" x 20\" x 2.52\" · 31.1 L",
+     "6'2\" x 21.5\" x 2.74\" · 39.6 L"
+    ],
+    "moreSizes": true,
+    "construction": "Carbon",
+    "photo": {
+     "file": "catalog/aipa-bone-fish.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/bone-fish"
+    ]
+   },
+   {
+    "model": "The Bishop",
+    "type": "Shortboard",
+    "about": "A daily-driver shortboard refined with team rider Joel Bishop, pitched as a one-board quiver for good surfers.",
+    "sizes": [
+     "5'6\" x 18.5\" x 2 3/8\" · 25.7 L",
+     "6'0\" x 19 3/8\" x 2 9/16\" · 31.6 L",
+     "6'4\" x 19.75\" x 2.75\" · 36.6 L"
+    ],
+    "moreSizes": true,
+    "construction": "Dual-Core",
+    "photo": {
+     "file": "catalog/aipa-bishop.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/the-bishop"
+    ]
+   },
+   {
+    "model": "Dark Horse",
+    "type": "Shortboard",
+    "about": "The quad-fin sibling of the Dark Twinn, with the wing moved forward to suit the quad fins.",
+    "sizes": [
+     "5'3\" x 18 7/8\" x 2 7/16\" · 24.9 L",
+     "5'10\" x 20\" x 2.75\" · 33.1 L",
+     "6'4\" x 21.5\" x 3 1/8\" · 43.8 L"
+    ],
+    "moreSizes": true,
+    "construction": "Dual-Core",
+    "fins": "Quad",
+    "photo": {
+     "file": "catalog/aipa-dark-horse.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/dark-horse"
+    ]
+   },
+   {
+    "model": "Super Nova",
+    "type": "Groveler",
+    "about": "A high-performance groveler co-designed with Noel Salas for 1 to 3 ft surf and wave pools.",
+    "sizes": [
+     "5'4\" x 19.13\" x 2.35\" · 25.5 L",
+     "5'8\" x 19.75\" x 2.55\" · 30.5 L",
+     "5'11\" x 20.25\" x 2.75\" · 35 L"
+    ],
+    "moreSizes": true,
+    "construction": "Fusion Pro",
+    "photo": {
+     "file": "catalog/aipa-super-nova.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/super-nova"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "andreini",
+  "name": "Andreini",
+  "origin": "Northern California",
+  "builtBy": "Hand-shaped by Marc Andreini",
+  "tagline": "Hulls, stubbies and traditional logs from a Greenough disciple.",
+  "about": [
+   "Marc Andreini started shaping as a teenager in the 1960s after seeing George Greenough surf, and later worked at Yater's shop and at Channel Islands in Santa Barbara. Phil Edwards is the other name he credits, as the master of trim. He has been building hulls, stubbies and traditional longboards in Northern California ever since.",
+   "Every Andreini is hand-shaped, so dimensions move around from board to board and you usually buy one off a shop rack rather than from a size chart. The Vaquero, a single-fin displacement hull he first made in 1987 with Kirk Putnam, is the model most people know."
+  ],
+  "catalog": [
+   {
+    "model": "Vaquero",
+    "type": "Mid-length",
+    "about": "A single-fin displacement hull from about 6'6\" to 9', with a full outline, low rocker and a hulled entry. Meant to handle most everyday conditions.",
+    "construction": "Hand-shaped poly",
+    "fins": "Single fin",
+    "source": [
+     "Liquid Salt: Shaper Spotlight, Marc Andreini",
+     "https://www.liquidsaltmag.com/2013/02/shaper-spotlight-marc-andreini/"
+    ],
+    "reviews": [
+     "andreini-vaquero-8-2"
+    ]
+   },
+   {
+    "model": "Spoon",
+    "type": "Longboard",
+    "about": "A step-deck longboard: the deck is scooped out toward the nose, making the front thinner and lighter for a more sensitive feel up front.",
+    "construction": "Hand-shaped poly",
+    "fins": "Single fin",
+    "source": [
+     "Surf N' Wear Beach House: Andreini 9'4\" Spoon",
+     "https://surfnwearbeachhouse.com/products/andreini-94-spoon"
+    ],
+    "reviews": [
+     "andreini-spoon-9-4"
+    ]
+   },
+   {
+    "model": "Serena",
+    "type": "Longboard",
+    "about": "A pintail hull from 8' to 12', built like the Vaquero but with a fuller nose.",
+    "construction": "Hand-shaped poly",
+    "source": [
+     "Liquid Salt: Shaper Spotlight, Marc Andreini",
+     "https://www.liquidsaltmag.com/2013/02/shaper-spotlight-marc-andreini/"
+    ]
+   },
+   {
+    "model": "Double Enda",
+    "type": "Mid-length",
+    "about": "A hull with its wide point set behind centre, made for small and less-than-perfect waves.",
+    "construction": "Hand-shaped poly",
+    "source": [
+     "Liquid Salt: Shaper Spotlight, Marc Andreini",
+     "https://www.liquidsaltmag.com/2013/02/shaper-spotlight-marc-andreini/"
+    ]
+   },
+   {
+    "model": "Bullet",
+    "type": "Shortboard",
+    "about": "A 6-foot stubby with a modern bottom, later offered as a four-fin.",
+    "construction": "Hand-shaped poly",
+    "source": [
+     "Liquid Salt: Shaper Spotlight, Marc Andreini",
+     "https://www.liquidsaltmag.com/2013/02/shaper-spotlight-marc-andreini/"
+    ]
+   },
+   {
+    "model": "Magic Sam",
+    "type": "Longboard",
+    "about": "A transition-era longboard with low rocker, a narrower nose and a wide centre.",
+    "construction": "Hand-shaped poly",
+    "source": [
+     "Liquid Salt: Shaper Spotlight, Marc Andreini",
+     "https://www.liquidsaltmag.com/2013/02/shaper-spotlight-marc-andreini/"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "becker",
+  "name": "Becker",
+  "origin": "Hermosa Beach, California",
+  "builtBy": "Built in Becker's Hermosa Beach factory",
+  "tagline": "South Bay longboards and funboards since 1958.",
+  "about": [
+   "Becker Surfboards has been building boards in Hermosa Beach since 1958. Founder Phil Becker was known for longboards and easy-riding funboards, and is often said to have shaped more boards than anyone. The label's boards are hand-built in its own South Bay factory and sold through its shops.",
+   "Becker isn't a brand that publishes a neat online size chart, so most of what you'll find is on shop racks and the used market. The Mike Gee, a performance longboard, is the model the crew has ridden."
+  ],
+  "catalog": [
+   {
+    "model": "Mike Gee",
+    "type": "Longboard",
+    "about": "A signature performance longboard. Riders describe it as more of a turning board than a pure noserider, with 9'2\" a popular size.",
+    "construction": "PU/poly",
+    "source": [
+     "Swaylocks: Becker Surfboards and the Mike Gee",
+     "https://forum.swaylocks.com/t/becker-surfboards/15312"
+    ],
+    "reviews": [
+     "becker-mike-gee-9"
+    ]
+   },
+   {
+    "model": "Supermodel",
+    "type": "Mid-length",
+    "about": "A mid-length funboard with plenty of foam through the middle and enough rocker for steeper sections. A common step up from a soft-top.",
+    "sizes": [
+     "7'2\" x 21\" x 2 3/4\""
+    ],
+    "construction": "PU/poly",
+    "fins": "Thruster, FCS",
+    "source": [
+     "The Board Source: Becker Supermodel 7'2\"",
+     "https://theboardsource.com/products/becker-supermodel-7-2"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "catch-surf",
+  "name": "Catch Surf",
+  "origin": "California",
+  "builtBy": "Designed by Catch Surf in California",
+  "site": [
+   "catchsurf.com",
+   "https://catchsurf.com"
+  ],
+  "tagline": "The soft-tops that made foam cool again.",
+  "about": [
+   "Catch Surf took the soft-top from rental-rack punchline to something good surfers ride on purpose. The Odysea range shares one recipe: a stiff dual-composite foam core, three maple-ply stringers, a slick HDPE bottom and a lot of float. The Beater started it all, and the Heritage collection is the top of the range, with classic shapes and better fins.",
+   "These are the boards to grab for small, crowded or sketchy days, for kids, and for anyone learning. The 8'0\" Odysea Log is the one the crew has written up so far."
+  ],
+  "catalog": [
+   {
+    "model": "Odysea Log",
+    "type": "Longboard",
+    "about": "The classic foam log: flat rocker, mega float and a bumper tail. Sizes run from 6'0\" up to 10'0\", with plenty of pro-model graphics.",
+    "sizes": [
+     "6'0\"",
+     "7'0\"",
+     "7'6\"",
+     "8'0\"",
+     "9'0\"",
+     "10'0\""
+    ],
+    "construction": "Soft-top, dual-composite core",
+    "fins": "Thruster",
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/log"
+    ],
+    "reviews": [
+     "catch-surf-odysea-log-8"
+    ]
+   },
+   {
+    "model": "Odysea Plank",
+    "type": "Longboard",
+    "about": "The single-fin version of the Log, with a fin box that takes any standard longboard fin. Old-school trim with soft-top float.",
+    "sizes": [
+     "7'0\" x 22\" x 3.13\" · 72 L",
+     "7'6\" x 22\" x 3.25\" · 78 L",
+     "8'0\" x 23\" x 3.38\" · 86 L",
+     "9'0\" x 24\" x 3.5\" · 98 L",
+     "10'0\" x 25\" x 3.5\" · 125 L"
+    ],
+    "construction": "Soft-top, dual-composite core",
+    "fins": "Single fin (included)",
+    "photo": {
+     "file": "catalog/catch-surf-odysea-plank.jpg",
+     "credit": "Catch Surf"
+    },
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/plank-single-fin"
+    ]
+   },
+   {
+    "model": "Odysea Skipper",
+    "type": "Fish",
+    "about": "A foam fish with a quad fin setup for down-the-line speed and drawn-out turns.",
+    "sizes": [
+     "5'6\" x 21\" x 2.88\" · 42 L",
+     "6'0\" x 21.5\" x 3\" · 48 L",
+     "6'6\" x 22\" x 3.13\" · 55 L"
+    ],
+    "construction": "Soft-top, dual-composite core",
+    "fins": "Quad (included)",
+    "photo": {
+     "file": "catalog/catch-surf-odysea-skipper.jpg",
+     "credit": "Catch Surf"
+    },
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/skipper"
+    ]
+   },
+   {
+    "model": "Odysea Stump",
+    "type": "Groveler",
+    "about": "The Log's little brother: half the length, a thruster, and happy going steep or into the air.",
+    "sizes": [
+     "5'0\" x 21.5\" x 2.5\" · 36 L"
+    ],
+    "construction": "Soft-top, dual-composite core",
+    "fins": "Thruster (included)",
+    "photo": {
+     "file": "catalog/catch-surf-odysea-stump.jpg",
+     "credit": "Catch Surf"
+    },
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/odysea-5-0-stump-thruster-1"
+    ]
+   },
+   {
+    "model": "Heritage Single Fin",
+    "type": "Longboard",
+    "about": "A classic log template from the top-of-the-range Heritage line, with textured decking and an 8\" honeycomb single fin.",
+    "sizes": [
+     "8'6\" x 22.9\" x 3.15\" · 80 L"
+    ],
+    "construction": "Soft-top, dual-composite core",
+    "fins": "Single fin (included)",
+    "photo": {
+     "file": "catalog/catch-surf-heritage-single-fin.jpg",
+     "credit": "Catch Surf"
+    },
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/catch-surf-86-noserider-single-fin"
+    ]
+   },
+   {
+    "model": "Heritage Fish",
+    "type": "Fish",
+    "about": "A swallow-tail, beak-nosed quad fish with flat rocker for speed in mushy summer surf.",
+    "sizes": [
+     "5'8\" x 22\" x 2.5\" · 48 L"
+    ],
+    "construction": "Soft-top, dual-composite core",
+    "fins": "Quad (included)",
+    "photo": {
+     "file": "catalog/catch-surf-heritage-fish.jpg",
+     "credit": "Catch Surf"
+    },
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/heritage-58-retro-fish-quad"
+    ]
+   },
+   {
+    "model": "Beater Original 54",
+    "type": "Groveler",
+    "about": "The original do-anything shred stick: surf it, bodyboard it or skim it, with or without fins.",
+    "sizes": [
+     "4'6\" x 20\" x 2.5\" · 35 L"
+    ],
+    "construction": "Soft-top",
+    "fins": "Twin keels or finless",
+    "photo": {
+     "file": "catalog/catch-surf-beater-54.jpg",
+     "credit": "Catch Surf"
+    },
+    "source": [
+     "Catch Surf: product page",
+     "https://catchsurf.com/products/beater-original-54-twin-fin"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "cj-nelson",
+  "name": "CJ Nelson Designs",
+  "origin": "California",
+  "builtBy": "Built in Thunderbolt technology",
+  "tagline": "Modern logs and mids from one of longboarding's best noseriders.",
+  "about": [
+   "CJ Nelson is one of the most respected modern longboarders, and CJ Nelson Designs turns his competition and free-surfing boards into a production range. The boards are built in Thunderbolt's lightweight constructions, such as Thunderbolt Red and Black, which hold their shape and flex far better than standard epoxy pop-outs.",
+   "The range splits into classic logs, performance longboards and mid-lengths. The Outlier, a speed-hull mid-length reworked with Ryan Engle from the late-60s shortboard revolution, is one of the highest-graded boards on our rack."
+  ],
+  "catalog": [
+   {
+    "model": "Outlier",
+    "type": "Mid-length",
+    "about": "A speed hull that puts feel first, reworked from late-60s transition shapes with Ryan Engle. Squash tail, single fin box.",
+    "sizes": [
+     "8'6\" x 22.75\" x 3 3/16\" · 67.5 L"
+    ],
+    "moreSizes": true,
+    "construction": "Thunderbolt Red",
+    "fins": "Single fin",
+    "source": [
+     "Parrot Surf Shop: CJ Nelson Outlier",
+     "https://parrotsurfshop.com/products/cj-nelson-designs-outlier"
+    ],
+    "reviews": [
+     "cj-nelson-outlier-8-6"
+    ]
+   },
+   {
+    "model": "Outlier X",
+    "type": "Mid-length",
+    "about": "A performance egg that paddles and catches waves easily but turns like a modern shortboard.",
+    "construction": "Thunderbolt",
+    "source": [
+     "Parrot Surf Shop: CJ Nelson Outlier X",
+     "https://parrotsurfshop.com/products/cj-nelson-designs-outlier-x"
+    ]
+   },
+   {
+    "model": "Subrosa",
+    "type": "Mid-length",
+    "about": "Pitched as a one-board quiver for everyday beach breaks: paddles like a longboard, responds like a shortboard.",
+    "construction": "Thunderbolt",
+    "source": [
+     "Boardsport Source: Thunderbolt 2025 preview",
+     "https://www.boardsportsource.com/thunderbolt-surfboards-2025-preview/"
+    ]
+   },
+   {
+    "model": "Sprout 2.0",
+    "type": "Longboard",
+    "about": "An updated modern noserider on a design CJ has ridden in different forms through his career.",
+    "construction": "Thunderbolt",
+    "source": [
+     "Hawaiian South Shore: Sprout 2.0",
+     "https://www.hawaiiansouthshore.com/collections/cj-nelson-sprout-longboard"
+    ]
+   },
+   {
+    "model": "Paragon",
+    "type": "Longboard",
+    "about": "A traditional workhorse log with a California-style step deck: neutral, quick off the tail and steady on the nose.",
+    "sizes": [
+     "9'7\""
+    ],
+    "construction": "Thunderbolt",
+    "fins": "Single fin",
+    "source": [
+     "Hawaiian South Shore: CJ Nelson Designs",
+     "https://hawaiiansouthshore.com/collections/cj-nelson-designs"
+    ]
+   },
+   {
+    "model": "Parallax Plus",
+    "type": "Longboard",
+    "about": "A long hull based on a 1968 design Nat Young rode, with more rocker, less roll and a performance rail.",
+    "sizes": [
+     "7'10\" to 9'9\""
+    ],
+    "construction": "Thunderbolt",
+    "fins": "2+1",
+    "source": [
+     "Hawaiian South Shore: Parallax Plus",
+     "https://www.hawaiiansouthshore.com/collections/cj-nelson-parallax-plus"
+    ]
+   },
+   {
+    "model": "Slasher Low Pro",
+    "type": "Longboard",
+    "about": "An involvement log designed with Ian Chisholm: concave nose for lift, hipped back for pivots and a modern tail edge.",
+    "construction": "Thunderbolt",
+    "source": [
+     "Boardsport Source: Thunderbolt 2025 preview",
+     "https://www.boardsportsource.com/thunderbolt-surfboards-2025-preview/"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gerry-lopez",
+  "name": "Gerry Lopez",
+  "origin": "Hawaii and Bend, Oregon",
+  "builtBy": "Built under licence by Surftech",
+  "tagline": "Speed and trim from Mr Pipeline.",
+  "about": [
+   "Gerry Lopez grew up surfing Hawaii in the 1950s and 60s and became the defining Pipeline surfer of the shortboard era. He has shaped for decades, and his Surftech range covers everything from Indo guns to logs, built in NFT, True Ride and Fusion-HD constructions.",
+   "The theme across the range is easy speed. The Glider and Glider Twin are long trim machines rather than noseriders, and they are the two Lopez boards the crew has ridden. The shorter boards range from the Something Fishy to the Pocket Rocket for overhead barrels."
+  ],
+  "catalog": [
+   {
+    "model": "Glider",
+    "type": "Longboard",
+    "about": "Lopez calls it his secret weapon: a long, fast-paddling trim board with subtle bottom contours and a flat deck that hides extra volume.",
+    "sizes": [
+     "8'6\" x 22.5\" x 3\" · 65.6 L",
+     "9'6\" x 23\" x 3.25\" · 81.5 L",
+     "10'6\" x 23.25\" x 3.38\" · 95 L"
+    ],
+    "construction": "NFT",
+    "fins": "Single fin",
+    "photo": {
+     "file": "catalog/lopez-glider.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/glider"
+    ],
+    "reviews": [
+     "lopez-glider-9-6"
+    ]
+   },
+   {
+    "model": "Glider Twin",
+    "type": "Longboard",
+    "about": "The Glider outline as a twin fin, for looser turns without losing the glide.",
+    "sizes": [
+     "8'0\" x 22.5\" x 3\" · 61.4 L",
+     "9'0\" x 23\" x 3.13\" · 74.3 L",
+     "10'0\" x 23.25\" x 3.25\" · 86.5 L"
+    ],
+    "construction": "NFT",
+    "fins": "Twin",
+    "photo": {
+     "file": "catalog/lopez-glider-twin.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/glider-twin"
+    ],
+    "reviews": [
+     "lopez-glider-twin-9"
+    ]
+   },
+   {
+    "model": "Long Haul",
+    "type": "Longboard",
+    "about": "A wide, full-nosed noserider with a square tail to pivot off. The Lopez board for hanging ten.",
+    "sizes": [
+     "9'0\" x 23.25\" x 3\" · 75 L",
+     "9'4\" x 23.5\" x 3.13\" · 82 L",
+     "9'8\" x 23.75\" x 3.25\" · 89 L"
+    ],
+    "construction": "True Ride",
+    "photo": {
+     "file": "catalog/lopez-long-haul.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/long-haul-2025"
+    ]
+   },
+   {
+    "model": "Little Darlin",
+    "type": "Mid-length",
+    "about": "A slimmer evolution of the Cheater model: easy to ride, with a single to double concave for speed and hold.",
+    "sizes": [
+     "6'6\" x 20.13\" x 2.57\" · 36.6 L",
+     "7'0\" x 20.5\" x 2.75\" · 43 L",
+     "7'10\" x 21.5\" x 3\" · 55.3 L"
+    ],
+    "moreSizes": true,
+    "construction": "Fusion-HD",
+    "photo": {
+     "file": "catalog/lopez-little-darlin.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/little-darlin-fusion-hd"
+    ]
+   },
+   {
+    "model": "Something Fishy",
+    "type": "Fish",
+    "about": "Steve Lis's 1970s fish template with Lopez's rails and bottom. Also offered as a twin.",
+    "sizes": [
+     "5'2\" x 21\" x 2.25\" · 29.3 L",
+     "5'8\" x 21.63\" x 2.44\" · 36 L",
+     "6'4\" x 22.25\" x 2.69\" · 45.8 L"
+    ],
+    "moreSizes": true,
+    "construction": "Fusion-HD",
+    "photo": {
+     "file": "catalog/lopez-something-fishy.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/something-fishy-fusion-hd"
+    ]
+   },
+   {
+    "model": "Squirty",
+    "type": "Shortboard",
+    "about": "Extra width up front for wave count, with a pulled-in tail that still lets you surf hard.",
+    "sizes": [
+     "5'8\" x 19.63\" x 2.31\" · 27.7 L",
+     "6'2\" x 20\" x 2.5\" · 33.3 L",
+     "6'10\" x 20.5\" x 2.75\" · 41.7 L"
+    ],
+    "moreSizes": true,
+    "construction": "Fusion-HD",
+    "photo": {
+     "file": "catalog/lopez-squirty.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/squirty-fusion-hd"
+    ]
+   },
+   {
+    "model": "Pocket Rocket",
+    "type": "Step-up",
+    "about": "A barrel board for 4 to 8 ft waves in Indo or Hawaii, built for speed and control on the edge.",
+    "sizes": [
+     "6'4\" x 19.25\" x 2.44\" · 31.9 L",
+     "7'0\" x 19.75\" x 2.63\" · 37.7 L",
+     "8'0\" x 20.5\" x 2.88\" · 51 L"
+    ],
+    "moreSizes": true,
+    "construction": "True Ride",
+    "photo": {
+     "file": "catalog/lopez-pocket-rocket.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/pocket-rocket-1"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "grant-noble",
+  "name": "Grant Noble",
+  "origin": "California",
+  "builtBy": "Hand-shaped by Grant Noble",
+  "tagline": "Hand-shaped logs and mids from the Mollusk racks.",
+  "about": [
+   "Grant Noble's hand-shaped boards are a fixture at shops like Mollusk, where a steady stream of Combinations, Wilburs and Homesicks come through the racks. He works in traditional poly and single fins, and like most custom shapers his dimensions vary a little from board to board.",
+   "The Combination, an all-round log that blends an Aussie-style noserider with the Wilbur's sharper rails, is one of the highest-graded longboards on BuddySurf."
+  ],
+  "catalog": [
+   {
+    "model": "Combination",
+    "type": "Longboard",
+    "about": "His all-rounder: an Aussie-style noserider with knifier rails from the Wilbur and a slightly wider, balanced template.",
+    "sizes": [
+     "9'2\" to 9'6\", around 23\" x 3\""
+    ],
+    "construction": "Hand-shaped poly",
+    "fins": "Single fin",
+    "source": [
+     "Mollusk: 9'6\" Grant Noble Combination",
+     "https://mollusksurfshop.com/products/96-grant-noble-combination-201023"
+    ],
+    "reviews": [
+     "grant-noble-combination-9-6"
+    ]
+   },
+   {
+    "model": "Wilbur",
+    "type": "Longboard",
+    "about": "A pocket noserider with the wide point slightly back, a rounded thumb tail, nose concave into a rolled tail and soft round rails.",
+    "sizes": [
+     "9'6\""
+    ],
+    "construction": "Hand-shaped poly",
+    "fins": "Single fin, 9.75 to 10\" flex",
+    "source": [
+     "Mollusk: 9'6\" Grant Noble Wilbur",
+     "https://mollusksurfshop.com/products/96-grant-noble-wilbur"
+    ]
+   },
+   {
+    "model": "Homesick",
+    "type": "Mid-length",
+    "about": "A clean mid-length for beach breaks and hollow waves, with a round pin for smooth turns in the pocket.",
+    "sizes": [
+     "6'10\"",
+     "7'8\" x 21 7/8\" x 2 3/4\""
+    ],
+    "construction": "Hand-shaped poly",
+    "source": [
+     "Mollusk: 7'8\" Grant Noble Home Sick",
+     "https://mollusksurfshop.com/products/78-grant-noble-home-sick"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "harbour",
+  "name": "Harbour",
+  "origin": "Seal Beach, California",
+  "builtBy": "Harbour Surfboards, Seal Beach",
+  "site": [
+   "harboursurfboards.com",
+   "https://www.harboursurfboards.com"
+  ],
+  "tagline": "Seal Beach longboards from the same Main Street shop for over 60 years.",
+  "about": [
+   "Rich Harbour began building boards as a teenager in Seal Beach and opened Harbour Surfboards on Main Street in 1962. The shop is still in its original spot. Harbour numbered every board he made, finishing with board number 32,680 in 2019.",
+   "The current lineup runs from forgiving Cruisers and Modern Noseriders to the Evolution and High Performance series, plus reissues of the 1960s icons like the Trestle Special, the 66 Banana and the Cheater. The San-O, a classic cruising log named after San Onofre, is the Harbour board the crew has ridden."
+  ],
+  "catalog": [
+   {
+    "model": "San-O",
+    "type": "Longboard",
+    "about": "A stable cruising log named after San Onofre, built to catch a lot of waves and make the nose easy. Surftech also made it in Tuflite at 10'0\" x 22 3/4\" x 3 1/2\".",
+    "construction": "Cruiser glassing: two layers of 6 oz on the deck, one on the bottom",
+    "fins": "Standard Issue single fin",
+    "photo": {
+     "file": "catalog/harbour-sano.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: San-O",
+     "https://www.harboursurfboards.com/sano"
+    ],
+    "reviews": [
+     "harbour-san-o-10"
+    ]
+   },
+   {
+    "model": "Banana Model",
+    "type": "Longboard",
+    "about": "Harbour's everyday cruiser and one of its best-known names: a forgiving single fin for any session.",
+    "construction": "Cruiser glassing: two layers of 6 oz on the deck, one on the bottom",
+    "fins": "Standard Issue single fin",
+    "photo": {
+     "file": "catalog/harbour-banana.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Banana Model",
+     "https://www.harboursurfboards.com/bananamodel"
+    ]
+   },
+   {
+    "model": "Rapier",
+    "type": "Longboard",
+    "about": "A cruiser built around smooth turns and drive rather than pure noseriding.",
+    "construction": "Cruiser glassing: two layers of 6 oz on the deck, one on the bottom",
+    "fins": "Standard Issue single fin",
+    "photo": {
+     "file": "catalog/harbour-rapier.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Rapier",
+     "https://www.harboursurfboards.com/therapier"
+    ]
+   },
+   {
+    "model": "The Ray",
+    "type": "Longboard",
+    "about": "Classic soul with a little modern speed. Part of the forgiving Cruiser line.",
+    "construction": "Cruiser glassing: two layers of 6 oz on the deck, one on the bottom",
+    "fins": "Standard Issue single fin",
+    "photo": {
+     "file": "catalog/harbour-ray.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: The Ray",
+     "https://www.harboursurfboards.com/theray"
+    ]
+   },
+   {
+    "model": "Mod 65",
+    "type": "Longboard",
+    "about": "A performance noserider from the Modern Noserider series, with late-60s style 50/50 rails. Cruises, turns and trims.",
+    "fins": "Designated single fin",
+    "photo": {
+     "file": "catalog/harbour-mod-65.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Mod 65",
+     "https://www.harboursurfboards.com/mod65"
+    ]
+   },
+   {
+    "model": "Noserider",
+    "type": "Longboard",
+    "about": "An everyday fun board built for easy nose time and easy turns.",
+    "fins": "Designated single fin",
+    "photo": {
+     "file": "catalog/harbour-noserider.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Noserider",
+     "https://www.harboursurfboards.com/noserider"
+    ]
+   },
+   {
+    "model": "Nineteen",
+    "type": "Longboard",
+    "about": "Wide and stable for easy glide and classic noseriding.",
+    "fins": "Designated single fin",
+    "photo": {
+     "file": "catalog/harbour-nineteen.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Nineteen",
+     "https://www.harboursurfboards.com/nineteen"
+    ]
+   },
+   {
+    "model": "Cheater 60",
+    "type": "Longboard",
+    "about": "A modern take on the Cheater, which became infamous at the 1966 World Championships, with a flexing step deck for noseriding.",
+    "fins": "Volan glass single fin",
+    "photo": {
+     "file": "catalog/harbour-cheater-60.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Cheater 60",
+     "https://www.harboursurfboards.com/cheater60s"
+    ]
+   },
+   {
+    "model": "Evolver",
+    "type": "Longboard",
+    "about": "From the Evolution series: wide point behind centre, 50/50 rails into down-turned tail rails. Catches waves easily and turns quickly.",
+    "fins": "Evolution series fin",
+    "photo": {
+     "file": "catalog/harbour-evolver.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Evolver",
+     "https://www.harboursurfboards.com/theevolver"
+    ]
+   },
+   {
+    "model": "Merlin",
+    "type": "Longboard",
+    "about": "An Evolution series pintail: easy paddling, easy noseriding and smooth turns.",
+    "fins": "Evolution series fin",
+    "photo": {
+     "file": "catalog/harbour-merlin.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Merlin",
+     "https://www.harboursurfboards.com/merlin"
+    ]
+   },
+   {
+    "model": "Plantain",
+    "type": "Longboard",
+    "about": "An Evolution series square tail with 50/50 front rails, a soft concave and down-turned tail rails.",
+    "fins": "Evolution series fin",
+    "photo": {
+     "file": "catalog/harbour-plantain.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Plantain",
+     "https://www.harboursurfboards.com/plantain"
+    ]
+   },
+   {
+    "model": "HP1",
+    "type": "Longboard",
+    "about": "A high-performance single fin, thinned out with nose channels for advanced surfers.",
+    "fins": "Harbour HP single fin",
+    "photo": {
+     "file": "catalog/harbour-hp1.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: HP1",
+     "https://www.harboursurfboards.com/hp1"
+    ]
+   },
+   {
+    "model": "H3",
+    "type": "Longboard",
+    "about": "A slightly wider high-performance 2+1 with nose channels.",
+    "fins": "2+1, 7\" centre fin and Futures side bites",
+    "photo": {
+     "file": "catalog/harbour-h3.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: H3",
+     "https://www.harboursurfboards.com/h3model"
+    ]
+   },
+   {
+    "model": "Turbo",
+    "type": "Longboard",
+    "about": "A performance log with a smooth squash tail, made for power surfing.",
+    "fins": "2+1, 7\" centre fin and Futures side bites",
+    "photo": {
+     "file": "catalog/harbour-turbo.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Turbo",
+     "https://www.harboursurfboards.com/turbo"
+    ]
+   },
+   {
+    "model": "Special Design Revolver",
+    "type": "Mid-length",
+    "about": "The late-60s Revolver template brought back with high-performance features.",
+    "photo": {
+     "file": "catalog/harbour-special-design-revolver.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Special Design Revolver",
+     "https://www.harboursurfboards.com/revolverspecialdesign"
+    ]
+   },
+   {
+    "model": "Special Design Rapier",
+    "type": "Mid-length",
+    "about": "The late-60s Rapier re-imagined as a performance pintail with modern speed contours.",
+    "photo": {
+     "file": "catalog/harbour-special-design-rapier.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: Special Design Rapier",
+     "https://www.harboursurfboards.com/rapierspecialdesign"
+    ]
+   },
+   {
+    "model": "TS Shape",
+    "type": "Longboard",
+    "about": "The Trestle Special, a 1964 California point-break icon, with three cedar stringers six inches apart.",
+    "photo": {
+     "file": "catalog/harbour-ts-shape.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: TS Shape",
+     "https://www.harboursurfboards.com/tsshape"
+    ]
+   },
+   {
+    "model": "66 Banana",
+    "type": "Longboard",
+    "about": "A 1966 replica with flat rocker. Rewards proper technique and makes you earn your time on the nose.",
+    "photo": {
+     "file": "catalog/harbour-66-banana.jpg",
+     "credit": "Harbour Surfboards"
+    },
+    "source": [
+     "Harbour Surfboards: 66 Banana",
+     "https://www.harboursurfboards.com/66banana"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "takayama",
+  "name": "Takayama",
+  "origin": "Oceanside, California, by way of Hawaii",
+  "builtBy": "Hawaiian Pro Designs, built by Surftech",
+  "tagline": "Donald Takayama's noseriders and all-rounders.",
+  "about": [
+   "Donald Takayama was one of the great longboard shapers. He grew up in Hawaii, built boards in California for most of his life under his Hawaiian Pro Designs label, and worked with Surftech for more than 20 years. His designs are still built today from his templates.",
+   "In The Pink, the most loved board in his range, is the Takayama the crew has ridden. The DT-2 and Beach Break cover the all-round and performance end, and the Egg is often credited with getting a lot of surfers into mid-lengths."
+  ],
+  "catalog": [
+   {
+    "model": "In The Pink",
+    "type": "Longboard",
+    "about": "Takayama's best-loved board: a high-performance noserider that works as a one-board quiver from 1 ft to overhead.",
+    "sizes": [
+     "8'0\" x 22.4\" x 3\" · 61.6 L",
+     "8'6\" x 22.5\" x 2.9\" · 64 L",
+     "9'0\" x 22.9\" x 3\" · 70.2 L",
+     "9'3\" x 23\" x 3.1\" · 76.6 L",
+     "9'6\" x 23\" x 3.1\" · 76.8 L",
+     "9'10\" x 23.1\" x 3.25\" · 84.4 L"
+    ],
+    "construction": "Tuflite Pro",
+    "photo": {
+     "file": "catalog/takayama-in-the-pink.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/in-the-pink-tuflite-pro"
+    ],
+    "reviews": [
+     "takayama-in-the-pink-8-6"
+    ]
+   },
+   {
+    "model": "DT-2",
+    "type": "Longboard",
+    "about": "Donald's all-rounder, with more focus on noseriding than the DT-1 but still happy to turn and trim in anything from ankle-high to overhead.",
+    "sizes": [
+     "9'2\" x 22.2\" x 3\" · 68.1 L",
+     "9'6\" x 22.64\" x 3.14\" · 74.8 L",
+     "10'0\" x 23.1\" x 3.3\" · 88.5 L"
+    ],
+    "construction": "Tuflite Pro",
+    "photo": {
+     "file": "catalog/takayama-dt-2.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/dt-2-tuflite-pro"
+    ]
+   },
+   {
+    "model": "Beach Break",
+    "type": "Longboard",
+    "about": "His progressive 2+1 performance log, with hard down rails, extra rocker and a squash tail. World titles have been won on it.",
+    "sizes": [
+     "9'0\" x 22.1\" x 2.7\" · 63 L",
+     "9'6\" x 22.5\" x 2.8\" · 71 L"
+    ],
+    "construction": "Tuflite",
+    "fins": "2+1",
+    "photo": {
+     "file": "catalog/takayama-beach-break.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/beach-break"
+    ]
+   },
+   {
+    "model": "Prince Kuhio Glider",
+    "type": "Longboard",
+    "about": "Donald's favourite glider, inspired by the outer reefs of Oahu's South Shore. Long, but still noserides and turns.",
+    "sizes": [
+     "11'1\" x 24.25\" x 3.6\" · 110.9 L"
+    ],
+    "construction": "Tuflite Pro",
+    "photo": {
+     "file": "catalog/takayama-prince-kuhio-glider.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/prince-kuhio-glider"
+    ]
+   },
+   {
+    "model": "Egg",
+    "type": "Mid-length",
+    "about": "The classic Takayama egg for surfers who want smooth trim and a high wave count without riding a longboard.",
+    "sizes": [
+     "7'2\" x 21.1\" x 2.7\" · 45.5 L",
+     "7'6\" x 21.5\" x 2.9\" · 53.5 L"
+    ],
+    "construction": "Tuflite Pro",
+    "photo": {
+     "file": "catalog/takayama-egg.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/egg-tuflite-pro"
+    ]
+   },
+   {
+    "model": "Scorpion 2",
+    "type": "Shortboard",
+    "about": "A wider-tailed, rounder version of the Scorpion, so you can ride it shorter. Paddles fast and takes several fin setups.",
+    "sizes": [
+     "5'10\" x 21\" x 2.6\" · 37.8 L",
+     "6'4\" x 21.4\" x 2.7\" · 42.9 L",
+     "6'10\" x 22\" x 2.8\" · 49.3 L",
+     "7'4\" x 22.25\" x 2.9\" · 57.5 L"
+    ],
+    "construction": "Tuflite Pro",
+    "photo": {
+     "file": "catalog/takayama-scorpion-2.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/scorpion-2-tuflite-pro"
+    ]
+   },
+   {
+    "model": "Humu Fish",
+    "type": "Fish",
+    "about": "A reworked classic fish with more fin angle and a thinner tail, for tighter turns and a lot of speed.",
+    "sizes": [
+     "5'6\" x 20.4\" x 2.3\" · 33.3 L",
+     "5'9\" x 20.6\" x 2.4\" · 36.5 L",
+     "6'0\" x 20.8\" x 2.5\" · 40 L",
+     "6'3\" x 21\" x 2.6\" · 43.4 L"
+    ],
+    "construction": "Tuflite Pro",
+    "photo": {
+     "file": "catalog/takayama-humu-fish.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/humu-fish"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "walden",
+  "name": "Walden",
+  "origin": "California",
+  "builtBy": "Built under licence by Surftech",
+  "tagline": "The Magic Model family from the father of the modern longboard.",
+  "about": [
+   "Steve Walden has been shaping since the 1960s and is often called the father of the modern longboard. His Magic Model, developed in the early 1980s, set the template with its concave nose, double-concave tail, hard rails and generous rocker, and Surftech has built Walden's shapes in production for years.",
+   "Most of the range is the Magic in different sizes and constructions. The Mega Magic moves volume into width and thickness for bigger surfers, and the crew has ridden it at 9'0\" and 8'0\"."
+  ],
+  "catalog": [
+   {
+    "model": "Magic Model",
+    "type": "Longboard",
+    "about": "The original: a concave nose for lift on the nose, a double-concave tail into a moderate V, and hard rails for speed and hold.",
+    "sizes": [
+     "8'0\" x 22\" x 3\" · 61.7 L",
+     "8'6\" x 22\" x 2.88\" · 63.2 L",
+     "9'0\" x 22.25\" x 3.25\" · 78 L",
+     "9'6\" x 23.25\" x 3.25\" · 87 L",
+     "10'0\" x 23.5\" x 3.25\" · 93 L"
+    ],
+    "construction": "Tuflite, True Ride",
+    "fins": "2+1",
+    "photo": {
+     "file": "catalog/walden-magic-model.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/magicmodeltuflite"
+    ]
+   },
+   {
+    "model": "Mega Magic",
+    "type": "Longboard",
+    "about": "The Magic for bigger surfers: floats like a board 12 to 18 inches longer, with built-in carry handles.",
+    "sizes": [
+     "7'2\" x 23.5\" x 3.5\" · 66 L",
+     "8'0\" x 23.5\" x 3.88\" · 82 L",
+     "9'0\" x 24\" x 4.25\" · 105 L",
+     "9'6\" x 24.25\" x 4.25\" · 113 L",
+     "10'0\" x 25\" x 4.25\" · 125 L"
+    ],
+    "construction": "Tuflite, Softop",
+    "fins": "2+1",
+    "photo": {
+     "file": "catalog/walden-mega-magic-tuflite.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/mega-magic-tuflite-1"
+    ],
+    "reviews": [
+     "walden-mega-magic",
+     "walden-mega-magic-8"
+    ]
+   },
+   {
+    "model": "Mini Mega Magic",
+    "type": "Mid-length",
+    "about": "A sporty, shorter take on the Mega for the bigger surfer who wants a big shortboard rather than a short longboard.",
+    "sizes": [
+     "6'10\" x 23.5\" x 3.5\" · 67 L",
+     "7'6\" x 23.5\" x 3.9\" · 82.2 L"
+    ],
+    "construction": "Tuflite",
+    "photo": {
+     "file": "catalog/walden-mini-mega-magic.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/mini-mega-magic-tuflite-1"
+    ]
+   },
+   {
+    "model": "Magic Soft Top",
+    "type": "Longboard",
+    "about": "The Magic's rails, concave and rocker in a durable soft-top construction, for learners and crowded days.",
+    "sizes": [
+     "8'0\" x 22\" x 3\" · 61.7 L",
+     "9'0\" x 22.25\" x 3.25\" · 78 L",
+     "9'6\" x 23.25\" x 3.25\" · 87 L"
+    ],
+    "construction": "Softop",
+    "photo": {
+     "file": "catalog/walden-magic-softop.jpg",
+     "credit": "Surftech"
+    },
+    "source": [
+     "Surftech: product page",
+     "https://surftech.com/products/magic-softop-performance"
+    ]
+   }
+  ]
+ }
+]

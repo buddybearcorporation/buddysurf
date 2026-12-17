@@ -9,6 +9,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "dist");
 const SITE = (process.env.SITE_URL || "https://buddy.surf").replace(/\/$/, "");
 const boards = JSON.parse(fs.readFileSync(path.join(root, "data/boards.json"), "utf8"));
+const brands = JSON.parse(fs.readFileSync(path.join(root, "data/brands.json"), "utf8"));
 const HERO = fs.readFileSync(path.join(root, "src/hero.svg"), "utf8");
 const TYPES = ["Shortboard", "Fish", "Mid-length", "Longboard", "Groveler", "Step-up"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced", "Expert"];
@@ -29,7 +30,32 @@ function pic(r, h, eager) {
   if (r.photo) return `<img class="ph" src="/img/${esc(r.photo.file)}" alt="${esc(r.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="height:${h}px">`;
   return `<svg viewBox="0 0 300 80" style="width:100%;height:${h > 200 ? 130 : 70}px" aria-hidden="true"><path d="M12 30 C60 13 160 13 160 13 C220 13 268 25 290 40 C268 55 220 67 160 67 C120 67 60 67 12 50Z" fill="#fffaf0" stroke="#1d2f55" stroke-width="2"/></svg>`;
 }
-const cardData = r => { const L = lenFt(r) || 0; return `data-id="${esc(r.id)}" data-type="${esc(r.type)}" data-len="${L.toFixed(2)}" data-lv="${(r.lv || [1, 4]).join(",")}" data-wv="${(r.wv || [1, 6]).join(",")}" data-rating="${r.rating}" data-date="${esc(r.date)}" data-name="${esc(r.name)}" data-text="${esc([r.name, r.shaper, r.waves, r.breaks, r.type].join(" ").toLowerCase())}"`; };
+const OUTLINE = h => `<svg viewBox="0 0 80 300" style="height:${h}px;width:auto;max-width:100%" aria-hidden="true"><path d="M40 6 C62 40 66 120 64 190 C62 250 52 288 40 294 C28 288 18 250 16 190 C14 120 18 40 40 6Z" fill="#fffaf0" stroke="#1d2f55" stroke-width="2.5"/><path d="M40 10 V290" stroke="#d9c7a3" stroke-width="1.5"/></svg>`;
+const photo = (ph, alt, h) => ph ? `<img class="ph" src="/img/${esc(ph.file)}" alt="${esc(alt)}" loading="lazy" decoding="async" style="height:${h}px">` : OUTLINE(h);
+
+// ---------- brands ----------
+// Each board in data/boards.json names its brand; data/brands.json holds each brand's story and catalogue of models.
+// Catalogue photos only show if the file exists, so removing a photo never breaks the build.
+const imgOk = f => fs.existsSync(path.join(root, "public/img", f));
+for (const b of brands) {
+  b.reviewed = boards.filter(r => r.brand === b.slug).sort((x, y) => y.rating - x.rating);
+  for (const c of b.catalog) {
+    c.id = slug(c.model);
+    c.boards = (c.reviews || []).map(id => boards.find(r => r.id === id)).filter(Boolean);
+    if (c.photo && !imgOk(c.photo.file)) delete c.photo;
+    if (!c.photo && c.boards[0]?.photo) c.photo = c.boards[0].photo;
+  }
+  b.photos = [...new Map([...b.catalog.map(c => c.photo && [c.photo.file, c]), ...b.reviewed.map(r => r.photo && [r.photo.file, { model: r.name, photo: r.photo }])].filter(Boolean)).values()];
+}
+for (const r of boards) if (!brands.some(b => b.slug === r.brand)) throw new Error(`Board ${r.id} has no brand in data/brands.json`);
+const brandOf = r => brands.find(b => b.slug === r.brand);
+const modelCount = brands.reduce((n, b) => n + b.catalog.length, 0);
+const catStatus = c => c.boards.length ? `Reviewed: ${c.boards.map(r => `${r.rating}/10`).join(", ")}` : "Not reviewed yet";
+const miniCard = (c, b) => `<a class="mini${c.boards.length ? " done" : ""}" href="/brands/${b.slug}/#m-${c.id}"><div class="bd">${photo(c.photo, `${b.name} ${c.model}`, 150)}</div><span class="tag">${esc(c.type)}</span><h4>${esc(c.model)}</h4><span class="meta">${catStatus(c)}</span></a>`;
+const brandLine = b => [b.origin, b.builtBy, `${b.reviewed.length} reviewed`, `${b.catalog.length} models catalogued`].filter(Boolean).map(esc).join(" · ");
+const rack = (b, n, h) => `<div class="rack" aria-hidden="true">${b.photos.slice(0, n).map(c => `<img src="/img/${esc(c.photo.file)}" alt="" loading="lazy" decoding="async" style="height:${h}px">`).join("")}</div>`;
+
+const cardData = r => { const L = lenFt(r) || 0; return `data-id="${esc(r.id)}" data-type="${esc(r.type)}" data-len="${L.toFixed(2)}" data-lv="${(r.lv || [1, 4]).join(",")}" data-wv="${(r.wv || [1, 6]).join(",")}" data-rating="${r.rating}" data-date="${esc(r.date)}" data-name="${esc(r.name)}" data-text="${esc([r.name, r.shaper, brandOf(r)?.name, r.waves, r.breaks, r.type].join(" ").toLowerCase())}"`; };
 const card = r => `<a class="card" href="/boards/${esc(r.id)}/" ${cardData(r)}><div class="bd">${pic(r, 170)}</div>
   <div class="row" style="margin:0;gap:8px;justify-content:space-between;align-items:center"><span class="tag">${esc(r.type)}</span>${stars(r.rating)}</div>
   <h3>${esc(r.name)}</h3><div class="meta">${esc(r.shaper)} · ${esc(r.dims)}</div><div class="cs" data-cs="${esc(r.id)}">Crew grade ${r.rating}/10</div><p style="margin:0">${esc(r.verdict)}</p>
@@ -107,7 +133,8 @@ add("/", layout({
    <p>BuddySurf is a crew of everyday surfers comparing notes on the boards in our quivers. Find out how a board paddles, where it shines and where it struggles before you buy.</p>
    <div class="row"><a class="btn solid" href="/boards/">Browse board reviews</a><a class="btn" href="/review/">Review your board</a></div></div>${HERO}</div></section>
   <div class="stripes" aria-hidden="true"></div>
-  <section class="band"><div class="wrap"><div class="head"><h2>Our whole rack!</h2><a class="back" href="/boards/">Filter and search reviews</a></div>
+  <section class="band"><div class="wrap"><div class="head"><h2>Our whole rack!</h2><a class="back" href="/boards/">Browse by brand, filter and search</a></div>
+   <nav class="brandnav" aria-label="Browse boards by brand">${brands.map(b => `<a href="/brands/${b.slug}/">${rack(b, 3, 64)}<b>${esc(b.name)}</b><span>${b.reviewed.length} reviewed · ${b.catalog.length} models</span></a>`).join("")}</nav>
    <div class="side"><div class="grid g2">${byRating.map(card).join("")}</div>
    <aside class="rate"><h3>How we rate a board</h3><p>Every board gets an overall grade out of 10, plus the same four sub-scores so any two boards compare, and one extra score for what that board does best. <a href="/how-we-review/">How we review</a></p>
    ${badge("Paddle", "How early it gets into waves and how easy it is to get back out.", "M14 34 Q22 26 28 34 T42 34 M28 16 V28")}
@@ -120,30 +147,70 @@ add("/", layout({
    <div class="row" style="justify-content:center"><a class="btn solid" href="/review/">Review a board</a><a class="btn" href="/community/">See the community</a></div></div></section>`
 }));
 
-// Board list
+// Board list, grouped by brand
 add("/boards/", layout({
-  path: "/boards/", title: "Surfboard reviews: longboards and mid-lengths | BuddySurf",
-  desc: `${boards.length} surfboard reviews with grades out of 10, sub-scores for paddle, glide, turns and forgiveness, and ride notes.`,
-  body: `<section class="band"><div class="wrap"><div class="head"><div><h1>Board reviews</h1><p class="meta" style="margin:0">Honest takes on longboards, mids and everything in between.</p></div><a class="btn solid" href="/review/">Write a review</a></div>
+  path: "/boards/", title: "Surfboard reviews by brand: Aipa, Takayama, Walden and more | BuddySurf",
+  desc: `${boards.length} surfboard reviews and ${modelCount} catalogued models from ${brands.length} brands, with grades out of 10 and sub-scores for paddle, glide, turns and forgiveness.`,
+  body: `<section class="band"><div class="wrap"><div class="head"><div><h1>Boards by brand</h1><p class="meta" style="margin:0">${boards.length} crew reviews and ${modelCount} catalogued models from ${brands.length} brands. Pick a brand, or filter every review below.</p></div><a class="btn solid" href="/review/">Write a review</a></div>
+   <nav class="brandnav" aria-label="Jump to a brand">${brands.map(b => `<a href="#b-${b.slug}">${rack(b, 3, 64)}<b>${esc(b.name)}</b><span>${b.reviewed.length} reviewed · ${b.catalog.length} models</span></a>`).join("")}</nav>
    <div class="filters" role="group" aria-label="Filter by board type">${["All", ...TYPES].map(t => `<button class="chip" data-type="${t}" aria-pressed="${t === "All"}">${t}</button>`).join("")}</div>
-   <div class="filters"><input id="q" type="search" placeholder="Search board, shaper or wave" aria-label="Search reviews">
+   <div class="filters"><input id="q" type="search" placeholder="Search board, brand, shaper or wave" aria-label="Search reviews">
    <select id="len" aria-label="Board length"><option value="">Any length</option><option value="s">Under 8'6"</option><option value="m">8'6" to 9'5"</option><option value="l">9'6" and longer</option></select>
    <select id="lvl" aria-label="Your level"><option value="">Any level</option>${LEVELS.slice(0, 3).map((l, i) => `<option value="${i + 1}">${l}</option>`).join("")}</select>
    <select id="wave" aria-label="Wave size"><option value="">Any waves</option><option value="small">Knee to waist (1 to 2 ft)</option><option value="mid">Chest to head (3 to 5 ft)</option><option value="big">Overhead (6 ft+)</option></select>
    <select id="sort" aria-label="Sort reviews"><option value="top">Top rated</option><option value="new">Newest first</option><option value="name">Board name A to Z</option></select></div>
    <p class="meta" id="count">${boards.length} reviews</p>
-   <div class="grid" id="results">${byRating.map(card).join("")}</div>
+   <div id="results">${brands.map(b => `<section class="brand" id="b-${b.slug}" aria-labelledby="bh-${b.slug}">
+    <div class="brand-head"><div><h2 id="bh-${b.slug}"><a href="/brands/${b.slug}/">${esc(b.name)}</a></h2><p class="meta">${brandLine(b)}</p><p class="tagline">${esc(b.tagline)}</p></div><a class="btn" href="/brands/${b.slug}/">Full ${esc(b.name)} catalogue</a></div>
+    <div class="grid">${b.reviewed.map(card).join("")}</div>
+    ${b.catalog.some(c => !c.boards.length) ? `<div class="catrow"><h3 class="h4">Also in the ${esc(b.name)} lineup</h3><div class="strip">${b.catalog.filter(c => !c.boards.length).map(c => miniCard(c, b)).join("")}</div></div>` : ""}
+   </section>`).join("")}</div>
    <div class="msg" id="none" hidden>No reviews match that yet. <a href="/review/">Be the first to review one.</a></div>
    <h2 style="margin-top:48px">Community boards</h2><div class="grid" id="cboards"><p class="meta">Boards added by the community show up here once approved.</p></div>
   </div></section>`
 }));
+
+// Brand index and brand catalogue pages
+add("/brands/", layout({
+  path: "/brands/", title: "Surfboard brands and their catalogues | BuddySurf",
+  desc: `${brands.length} surfboard brands, ${modelCount} models catalogued with sizes, volumes and photos, and which ones the BuddySurf crew has reviewed.`,
+  body: `<section class="band"><div class="wrap"><nav class="crumbs"><a href="/boards/">Board reviews</a> › Brands</nav><h1>Surfboard brands</h1>
+   <p class="meta">Every brand on our rack, with its full lineup: sizes, volumes, constructions and whether the crew has ridden it yet.</p>
+   <div class="grid">${brands.map(b => `<a class="card brandcard" href="/brands/${b.slug}/">${rack(b, 5, 120)}<h2 class="h3">${esc(b.name)}</h2><p class="meta" style="margin:0">${brandLine(b)}</p><p style="margin:0">${esc(b.tagline)}</p></a>`).join("")}</div></div></section>`
+}));
+for (const b of brands) {
+  const best = b.reviewed[0];
+  add(`/brands/${b.slug}/`, layout({
+    path: `/brands/${b.slug}/`, title: `${b.name} surfboards: reviews and full catalogue | BuddySurf`,
+    desc: `${b.name} surfboard catalogue: ${b.catalog.map(c => c.model).join(", ")}. ${b.reviewed.length} reviewed by the BuddySurf crew.`.slice(0, 158),
+    image: b.photos[0] ? "/img/" + b.photos[0].photo.file : null,
+    ld: { "@context": "https://schema.org", "@type": "ItemList", name: `${b.name} surfboards`, itemListElement: b.catalog.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: url(`/brands/${b.slug}/#m-${c.id}`), name: `${b.name} ${c.model}` })) },
+    body: `<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/boards/">Board reviews</a> › <a href="/brands/">Brands</a> › ${esc(b.name)}</nav>
+   <div class="brand-hero${b.photos.length > 1 ? "" : " solo"}"><div><h1 style="margin-top:8px">${esc(b.name)}</h1><p class="meta">${brandLine(b)}</p>${b.about.map(t => `<p>${esc(t)}</p>`).join("")}
+    ${b.site ? `<p class="meta">Maker site: <a href="${esc(b.site[1])}" target="_blank" rel="noopener">${esc(b.site[0])}</a></p>` : ""}
+    ${best ? `<p><b>Crew's top ${esc(b.name)}:</b> <a href="/boards/${best.id}/">${esc(best.name)}</a>, ${best.rating}/10.</p>` : ""}</div>
+    ${b.photos.length > 1 ? `<div class="hero-rack">${rack(b, 7, 300)}</div>` : ""}</div>
+   ${b.reviewed.length ? `<h2 style="margin-top:36px">Reviewed by the crew</h2><div class="grid">${b.reviewed.map(card).join("")}</div>` : ""}
+   <h2 style="margin-top:48px">The ${esc(b.name)} catalogue</h2>
+   <p class="meta">${b.catalog.length} models. Sizes and volumes come from the maker or the shop listed under each one. Hand-shaped boards vary, so check the board in front of you.</p>
+   <div class="models">${b.catalog.map(c => `<article class="model" id="m-${c.id}"><div class="mph">${photo(c.photo, `${b.name} ${c.model}`, 300)}${c.photo ? `<p class="note">Photo: ${esc(c.photo.credit)}</p>` : `<p class="note">No photo yet</p>`}</div>
+     <div><div class="row" style="margin:0;gap:8px;align-items:center"><span class="tag">${esc(c.type)}</span>${c.boards.length ? '<span class="tag done">Crew reviewed</span>' : ""}</div>
+     <h3 style="margin-top:8px">${esc(b.name)} ${esc(c.model)}</h3><p>${esc(c.about)}</p>
+     <table class="spec"><tbody>${[["Construction", c.construction], ["Fins", c.fins]].filter(x => x[1]).map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}
+      ${c.sizes ? `<tr><th>Sizes</th><td><ul class="sizes">${c.sizes.map(z => `<li>${esc(z)}</li>`).join("")}${c.moreSizes ? "<li>More sizes from the maker</li>" : ""}</ul></td></tr>` : ""}</tbody></table>
+     ${c.boards.length ? `<p class="crew">${c.boards.map(r => `<a href="/boards/${r.id}/">Read our ${esc(r.name)} review</a> ${stars(r.rating)}`).join("<br>")}</p>` : `<p class="meta">Not reviewed by the crew yet. Ridden one? <a href="/review/">Review it</a>.</p>`}
+     ${c.source ? `<p class="meta" style="font-size:13px">Specs from <a href="${esc(c.source[1])}" target="_blank" rel="noopener">${esc(c.source[0])}</a></p>` : ""}</div></article>`).join("")}</div>
+   <p class="note" style="margin-top:24px">Product photos come from the makers and shops credited under each photo. BuddySurf doesn't sell boards and has no affiliate links.</p>
+   <div class="row"><a class="btn solid" href="/review/">Review a ${esc(b.name)}</a><a class="btn" href="/brands/">All brands</a></div></div></section>`
+  }));
+}
 
 // Board detail pages
 for (const r of boards) {
   const sc = Object.entries(r.scores || {});
   const L = lenFt(r);
   const ld = {
-    "@context": "https://schema.org", "@type": "Product", name: r.name, brand: { "@type": "Brand", name: shaperName(r) }, category: r.type + " surfboard",
+    "@context": "https://schema.org", "@type": "Product", name: r.name, brand: { "@type": "Brand", name: brandOf(r).name }, category: r.type + " surfboard",
     ...(r.photo ? { image: url("/img/" + r.photo.file) } : {}),
     review: { "@type": "Review", author: { "@type": "Organization", name: "BuddySurf" }, datePublished: r.date, reviewBody: r.verdict, name: `${r.name} review`,
       reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 10, worstRating: 0 },
@@ -153,7 +220,7 @@ for (const r of boards) {
   add(`/boards/${r.id}/`, layout({
     path: `/boards/${r.id}/`, title: `${r.name} review: ${r.rating}/10 | BuddySurf`, desc: `${r.name} by ${shaperName(r)}. ${r.verdict}`.slice(0, 158), ld,
     image: r.photo ? "/img/" + r.photo.file : null,
-    body: `<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/boards/">Board reviews</a> › <a href="/shapers/${shaperSlug(r)}/">${esc(shaperName(r))}</a></nav>
+    body: `<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/boards/">Board reviews</a> › <a href="/brands/${r.brand}/">${esc(brandOf(r).name)}</a></nav>
    <div class="head" style="margin-top:8px"><div><span class="tag">${esc(r.type)}</span><h1 style="margin-top:10px">${esc(r.name)} review</h1><div class="meta">Shaped by ${esc(r.shaper)}</div></div>
    <div style="text-align:right"><div class="big-score">${stars(r.rating)}</div><div class="cs" data-cs="${esc(r.id)}">Crew grade</div><button class="save" data-save="${esc(r.id)}" aria-pressed="false" style="margin-top:10px">Save board</button></div></div>
    <div class="sheet"><div><div class="big">${pic(r, 440, true)}${r.photo ? `<p class="note" style="margin:8px 0 0;text-align:center">Photo: ${esc(r.photo.credit)}</p>` : ""}</div>
@@ -179,15 +246,8 @@ for (const r of boards) {
 add("/board/", layout({ path: "/board/", title: "Community board | BuddySurf", desc: "A board added by the BuddySurf community.", noindex: true,
   body: `<section class="band"><div class="wrap" id="cboard"><p class="meta">Loading board…</p></div></section>` }));
 
-// Shaper hubs
-const shapers = {};
-for (const r of boards) (shapers[shaperSlug(r)] ||= { name: shaperName(r), boards: [] }).boards.push(r);
-for (const [s, v] of Object.entries(shapers)) {
-  add(`/shapers/${s}/`, layout({ path: `/shapers/${s}/`, title: `${v.name} surfboard reviews | BuddySurf`,
-    desc: `Reviews of ${v.boards.length} ${v.name} board${v.boards.length > 1 ? "s" : ""}: ${v.boards.map(b => b.name).join(", ")}.`.slice(0, 158),
-    body: `<section class="band"><div class="wrap"><nav class="crumbs"><a href="/boards/">Board reviews</a> › Shapers</nav><h1>${esc(v.name)} surfboard reviews</h1>
-    <p class="meta">${v.boards.length} board${v.boards.length > 1 ? "s" : ""} reviewed, sorted by grade.</p><div class="grid">${v.boards.sort((a, b) => b.rating - a.rating).map(card).join("")}</div></div></section>` }));
-}
+// Old shaper hub URLs now redirect to brand pages (see _redirects below)
+const shaperRedirects = [...new Set(boards.map(r => `/shapers/${shaperSlug(r)}/ /brands/${r.brand}/ 301`))];
 
 // Guides ("best for" hubs)
 const GUIDES = [
@@ -206,7 +266,7 @@ for (const [s, t, d, f, score] of GUIDES) {
 }
 add("/guides/", layout({ path: "/guides/", title: "Surfboard buying guides | BuddySurf", desc: "Which board should you ride? Guides built from our surfboard reviews.",
   body: `<section class="band"><div class="wrap"><h1>Guides</h1><div class="grid">${GUIDES.map(([s, t, d]) => `<a class="card" href="/guides/${s}/"><h2 class="h3">${esc(t)}</h2><p style="margin:0">${esc(d)}</p></a>`).join("")}</div>
-  <h2 style="margin-top:40px">Reviews by shaper</h2><ul class="cols">${Object.entries(shapers).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([s, v]) => `<li><a href="/shapers/${s}/">${esc(v.name)}</a> (${v.boards.length})</li>`).join("")}</ul></div></section>` }));
+  <h2 style="margin-top:40px">Reviews by brand</h2><ul class="cols">${brands.map(b => `<li><a href="/brands/${b.slug}/">${esc(b.name)}</a> (${b.reviewed.length} reviewed, ${b.catalog.length} models)</li>`).join("")}</ul></div></section>` }));
 
 // How we review
 add("/how-we-review/", layout({ path: "/how-we-review/", title: "How we review surfboards | BuddySurf", desc: "Who rides the boards, what the grades and sub-scores mean, our disclosure and the community posting guidelines.",
@@ -295,5 +355,6 @@ fs.writeFileSync(path.join(out, "styles.css"), fs.readFileSync(path.join(root, "
 fs.writeFileSync(path.join(out, "config.js"), `window.BS_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "https://dglgyedsmqfdyggcdcfj.supabase.co", supabaseKey: process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnbGd5ZWRzbXFmZHlnZ2NkY2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNTE1MTksImV4cCI6MjExMTgyNzUxOX0.OT_dEiovKEK-vjwAYklcPOmjbVSRgiAz4MZ2wudGFiw", google: process.env.GOOGLE_AUTH === "true", boards: boards.map(b => ({ id: b.id, name: b.name })) }).replace(/</g, "\\u003c")};`);
 const indexable = pages.filter(([p, h]) => !h.includes('name="robots" content="noindex"')).map(([p]) => p);
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `<url><loc>${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(out, "_redirects"), shaperRedirects.join("\n") + "\n");
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nDisallow: /account/\nDisallow: /moderate/\nDisallow: /stats/\nDisallow: /login/\nSitemap: ${url("/sitemap.xml")}\n`);
 console.log(`Built ${pages.length} pages into dist/ for ${SITE}`);
