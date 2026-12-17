@@ -1,15 +1,15 @@
 /* Dude of the Day (fictional interviews) */
 .kicker{display:inline-block;font:700 13px/1 "Work Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:6px 10px;border-radius:3px;margin-bottom:10px}
-.dpic{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#eee}
+.dpic{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius,6px);background:#eee}
 .dname{font-weight:700;color:var(--denim);margin:4px 0 10px}
 .dlede{max-width:760px}
-.fiction{border:2px dashed var(--line);background:#fbf7ee;border-radius:6px;padding:10px 14px;font-size:14px;color:var(--soft);max-width:760px}
+.fiction{border:1px solid var(--line);background:var(--ice,#fbf7ee);border-radius:6px;padding:10px 14px;font-size:14px;color:var(--soft);max-width:760px}
 .fiction b{color:var(--red)}
 .dfeat{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
 .dfeat[hidden]{display:none}
 .dfeat h2{margin:0 0 4px;font-size:clamp(26px,3.4vw,40px);line-height:1.1}.dfeat h2 a{color:inherit;text-decoration:none}.dfeat h2 a:hover{text-decoration:underline}
 .dfeat blockquote,.dpull{font:400 clamp(19px,2vw,24px)/1.35 "Alfa Slab One",serif;color:var(--navy);border-left:6px solid var(--red);margin:16px 0 20px;padding:2px 0 2px 16px}
-.dhome{background:var(--cream);border-top:6px solid var(--red)}
+.dhome{background:var(--ice,var(--cream))}
 .dcard p{margin:0;font-style:italic}.dcard .dpic{margin:-4px 0 2px}.dcard .tag{align-self:flex-start}
 .dgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .dint{max-width:900px}
