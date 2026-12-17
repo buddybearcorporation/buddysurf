@@ -20,7 +20,4 @@
 .ranked.camps li{grid-template-columns:44px 220px 1fr;align-items:start}
 .ranked.camps .cph{margin:0}
 @media(max-width:700px){.ranked.camps li{grid-template-columns:36px 1fr}.ranked.camps .cph{grid-column:1/-1;order:-1}}
-.crewexp{background:#faf6ee;border-top:3px double var(--line)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}@media(max-width:700px){.two-col{grid-template-columns:1fr}}
-.two-col .big{background:#fff}.score-line{margin:0 0 6px;font-size:20px}
 .crumbs a{padding:0;min-height:0;display:inline}

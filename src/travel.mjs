@@ -26,7 +26,6 @@ export function travelPages({ root, add: addPage, layout, esc, url, NAV, pages =
   const campData = JSON.parse(fs.readFileSync(path.join(root, "data/camps.json"), "utf8"));
   const byId = Object.fromEntries(breaks.map(b => [b.id, b]));
   const camps = campData.camps.map(c => ({ ...c, score: campScore(c) })).sort((a, b) => b.score - a.score || b.n - a.n);
-  const puro = { ...campData.puro, score: campScore(campData.puro) };
   const checked = new Date(campData.checked + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   const crewName = k => CREW[k]?.name || "BuddySurf crew";
 
@@ -100,12 +99,7 @@ export function travelPages({ root, add: addPage, layout, esc, url, NAV, pages =
     <p>These are the 20 best-reviewed surf camps we found across the world's main surf regions, ranked by a score out of 10 built from their public Google reviews. Each one lists the waves you'll surf and who the camp suits, with links to the reviews so you can read them yourself.</p>
     <div class="howscore"><b>How we score camps.</b> We take each camp's Google rating and number of reviews and blend them, so a 4.9 from 1,300 guests counts for more than a 5.0 from 20. The formula is a weighted average that adds 50 reviews at 4.3 stars (a typical surf-camp rating), then doubles it to a score out of 10. Ratings were checked on ${checked}. Nobody paid to be listed and we don't take booking commissions.</div>
     <ol class="ranked camps">${camps.map(campCard).join("")}</ol>
-    </div></section>
-    <section class="band crewexp" id="puro-surf"><div class="wrap prose-wide"><h2>Crew experience: Puro Surf, El Salvador</h2>
-    <p>Puro Surf Hotel &amp; Performance Academy sits on the cliff above El Zonte, a right point on El Salvador's Surf City coast. We keep it out of the ranking above because one of our crew has stayed there, and our experience was very different from what the public reviews describe.</p>
-    <div class="two-col"><div class="big"><h3>Public reviews</h3><p class="score-line"><span class="score"><b>${puro.score.toFixed(1)}</b>/10</span> on our formula</p><p class="meta">Google ${puro.g.toFixed(1)} from ${puro.n} reviews · Tripadvisor ${puro.ta.toFixed(1)} from ${puro.tan} reviews · checked ${checked} · <a href="${gmaps(puro.q)}" target="_blank" rel="noopener">See the reviews</a></p></div>
-    <div class="big"><h3>Our crew's stay</h3><p>Our first-hand review is being written up now, with the dates of the stay and exactly what happened, and it will appear here. Until then, read the public reviews and compare.</p></div></div>
-    <p class="note">For waves near Puro Surf, see our <a href="/breaks/punta-roca/">Punta Roca guide</a>.</p></div></section>`
+    </div></section>`
   }));
 
   // ---- /crew/ ----

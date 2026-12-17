@@ -405,18 +405,5 @@
    "photo": null,
    "q": "Surf Berbere Taghazout"
   }
- ],
- "puro": {
-  "id": "puro-surf",
-  "name": "Puro Surf Hotel & Performance Academy",
-  "place": "El Zonte",
-  "country": "El Salvador",
-  "lat": 13.49,
-  "lon": -89.44,
-  "g": 4.6,
-  "n": 461,
-  "ta": 4.8,
-  "tan": 232,
-  "q": "Puro Surf Hotel El Zonte"
- }
+ ]
 }
