@@ -389,3 +389,25 @@ ready.then(() => {
   if (page.startsWith("/moderate/")) moderatePage();
   if (page.startsWith("/stats/")) statsPage();
 });
+
+// ---------- home hero carousel ----------
+// Native horizontal scroll with snap does the swiping; this adds arrows, dots, keys and a gentle auto-advance
+// that stops for good once the visitor touches it (and never runs with reduced motion).
+(() => {
+  const car = $(".hcar"); if (!car) return;
+  const track = $(".track", car), dots = $$(".dots button", car), n = dots.length;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: still ? "auto" : "smooth" });
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const c = cur(); dots.forEach((d, i) => d.setAttribute("aria-current", String(i === c))); }); }, { passive: true });
+  let timer = 0, hover = false;
+  const stop = () => clearInterval(timer);
+  $(".prev", car).addEventListener("click", () => { stop(); go(cur() - 1); });
+  $(".next", car).addEventListener("click", () => { stop(); go(cur() + 1); });
+  dots.forEach((d, i) => d.addEventListener("click", () => { stop(); go(i); }));
+  track.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(cur() + (e.key === "ArrowRight" ? 1 : -1)); } });
+  ["pointerdown", "wheel", "touchstart", "focusin"].forEach(ev => car.addEventListener(ev, stop, { passive: true }));
+  car.addEventListener("mouseenter", () => hover = true); car.addEventListener("mouseleave", () => hover = false);
+  if (!still) timer = setInterval(() => { if (!hover && !document.hidden) go(cur() + 1); }, 8000);
+})();

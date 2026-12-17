@@ -70,3 +70,27 @@ header{border-bottom-color:#e23b2f}footer{border-top-color:#e23b2f}
 .spic.art .poster{display:block;border-radius:14px;box-shadow:4px 4px 0 var(--navy)}
 .shlist .spic.art .poster{border-radius:10px;box-shadow:3px 3px 0 var(--navy)}
 .shlist .spic.art .poster{width:100%;height:auto}.shlist a{align-items:start}@media(max-width:600px){.sh-top .spic.art .poster{width:120px;height:120px}}
+/* Home hero carousel: swipe or scroll sideways through reviews, shaper stories and break guides */
+.hero.hcar{padding:0}
+.hcar .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:-4px}
+.hcar .track::-webkit-scrollbar{display:none}
+.hcar .slide{flex:0 0 100%;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(28px,4vw,64px) max(5vw,16px) 0}
+.hcar .slide>.wrap{width:100%}
+.hcar .s-shaper .wrap,.hcar .s-break .wrap{align-items:center;padding-bottom:clamp(20px,3vw,40px)}
+.hcar h2.h1{font-size:clamp(38px,5.6vw,60px);margin-bottom:.2em}
+.hcar .kick{display:inline-block;background:var(--cream);color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-bottom:14px}
+.hcar .sub{font-weight:500;opacity:.88;margin:0 0 10px}
+.hcar .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:14px 0 22px;max-width:34em}
+.hcar .facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}.hcar .facts dd{margin:0;font-weight:600}
+.hcar .art{margin:0;display:block;text-align:center}
+.hcar .poster-art svg{width:min(100%,380px);height:auto;margin:0 auto;border-radius:22px;box-shadow:0 14px 34px #0000004d;transform:rotate(-2deg)}
+.hcar .photo-art img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border:6px solid var(--cream);border-radius:6px;box-shadow:0 14px 34px #0000004d;transform:rotate(1.2deg)}
+.hcar .photo-art figcaption{font-size:12px;opacity:.85;margin-top:10px;text-align:right}.hcar .photo-art figcaption a{color:inherit}
+.hcar .hnav{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px max(5vw,16px) 16px}
+.hcar .arr{width:44px;height:44px;border-radius:50%;border:2px solid var(--cream);background:transparent;color:var(--cream);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.hcar .arr:hover{background:var(--cream);color:var(--red)}
+.hcar .dots{display:flex;gap:4px}.hcar .dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.hcar .dots button::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--cream);transition:background .2s,transform .2s}
+.hcar .dots button[aria-current=true]::before{background:var(--cream);transform:scale(1.15)}
+@media(max-width:860px){.hcar .poster-art svg{width:min(100%,260px)}.hcar .photo-art{max-width:520px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.hcar .dots button::before{transition:none}}
