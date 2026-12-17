@@ -115,6 +115,20 @@ function initFilters() {
   ["len", "lvl", "wave", "sort"].forEach(k => $("#" + k).addEventListener("change", e => { st[k] = e.target.value; apply(); if (e.target.value) track("filter", { q: k + ":" + e.target.value }); }));
 }
 
+// ---------- breaks map + region filter ----------
+function initBreaks() {
+  const list = $("#blist"); if (!list) return;
+  const cards = $$(".bcard", list), marks = $$(".wmap .mk");
+  $$(".rchip").forEach(c => c.addEventListener("click", () => {
+    const r = c.dataset.region; $$(".rchip").forEach(b => b.setAttribute("aria-pressed", b === c));
+    let n = 0; cards.forEach(k => { const on = r === "All" || k.dataset.region === r; k.hidden = !on; n += on; });
+    marks.forEach(m => m.classList.toggle("dim", r !== "All" && m.dataset.region !== r));
+    $("#bcount").textContent = `${n} break${n === 1 ? "" : "s"}`; track("filter", { q: "region:" + r });
+  }));
+  cards.forEach(k => { const m = marks.find(x => x.dataset.id === k.dataset.id); if (!m) return;
+    k.addEventListener("mouseenter", () => m.classList.add("hot")); k.addEventListener("mouseleave", () => m.classList.remove("hot")); });
+}
+
 // ---------- community scores on cards ----------
 async function decorateScores() {
   const tags = $$("[data-cs]"); if (!sb || !tags.length) return;
@@ -362,7 +376,7 @@ async function statsPage() {
 }
 
 // ---------- boot ----------
-initSave(); initFilters();
+initSave(); initFilters(); initBreaks();
 ready.then(() => {
   renderAuthSlot();
   decorateScores(); communityBoards();

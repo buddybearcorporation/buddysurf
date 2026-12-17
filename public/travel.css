@@ -1,0 +1,23 @@
+/* Breaks, camps and crew pages (linked only from those pages) */
+/* ---- breaks ---- */
+.mapbox{border:2px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px;background:#e8eef3}
+.mapbox.small{margin-top:18px}
+.wmap{display:block;width:100%;height:auto}
+.wmap .sea{fill:#e6edf2}.wmap .land{fill:#f4ead6;stroke:#c9b48a;stroke-width:.6}
+.wmap .mk circle{fill:#d1302a;stroke:#fff;stroke-width:2;transition:r .15s,opacity .15s;cursor:pointer}
+.wmap .mk:hover circle,.wmap .mk:focus circle,.wmap .mk.hot circle{r:10;fill:#1d2f55}
+.wmap .mk.dim circle{opacity:.18}.wmap .mk.focus circle{fill:#1d2f55;stroke-width:3}
+.bcard .bph,.cph{aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:#eee;margin:-2px 0 4px}
+.ph2{width:100%;height:100%;object-fit:cover;display:block}
+.dots{display:inline-flex;gap:3px;align-items:center}.dots i{width:9px;height:9px;border-radius:50%;background:#e3dccd;display:block}.dots i.on{background:#d1302a}
+.crowdbox{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px}
+.hero-fig{margin:20px 0 28px}.hero-ph{width:100%;max-height:560px;object-fit:cover;border-radius:6px;display:block;height:auto}
+.hero-fig figcaption{margin-top:6px}
+.guide h2{margin-top:22px}.guide ul{padding-left:20px}.guide li{margin:6px 0}.byline{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+.plain{list-style:none;padding:0;margin:0}.plain li{margin:6px 0}
+/* ---- camps ---- */
+.howscore{border-left:4px solid #d1302a;background:#faf6ee;padding:12px 16px;margin:18px 0;font-size:15px}
+.ranked.camps li{grid-template-columns:44px 220px 1fr;align-items:start}
+.ranked.camps .cph{margin:0}
+@media(max-width:700px){.ranked.camps li{grid-template-columns:36px 1fr}.ranked.camps .cph{grid-column:1/-1;order:-1}}
+.crumbs a{padding:0;min-height:0;display:inline}
