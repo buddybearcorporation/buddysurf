@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { poster } from "./posters.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "dist");
@@ -199,12 +200,10 @@ for (const [s, v] of Object.entries(shapers)) {
 const initials = n => n.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join("");
 const medal = (p, size) => `<svg class="medal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#d1302a"/><circle cx="60" cy="60" r="48" fill="none" stroke="#f4ead6" stroke-width="2" stroke-dasharray="4 4"/><circle cx="60" cy="60" r="40" fill="#1d2f55"/><text x="60" y="70" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="30" fill="#f4ead6">${esc(initials(p.name))}</text><text x="60" y="23" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="700" font-size="11" fill="#f4ead6">No. ${p.rank}</text></svg>`;
 const reviewedFor = p => boards.filter(b => [p.slug, ...(p.hubs || [])].includes(shaperSlug(b))).sort((a, b) => b.rating - a.rating);
-// Portrait (p.photo: {file in public/img/shapers/, credit, license, link}) if we have one, else a photo of their board from our rack, else the medal.
+// Portrait (p.photo: {file in public/img/shapers/, credit, license, link}) if we have one, else our original poster of their signature board.
 const shaperPic = (p, size, caption) => {
   if (p.photo) return `<figure class="spic"><img src="/img/shapers/${esc(p.photo.file)}" alt="${esc(p.name)}" width="${size}" height="${size}" loading="lazy" decoding="async">${caption ? `<figcaption>Photo: ${p.photo.link ? `<a href="${esc(p.photo.link)}" target="_blank" rel="noopener">${esc(p.photo.credit)}</a>` : esc(p.photo.credit)}${p.photo.license ? `, ${esc(p.photo.license)}` : ""}</figcaption>` : ""}</figure>`;
-  const b = reviewedFor(p).find(b => b.photo);
-  if (b) return `<figure class="spic board" style="--s:${size}px"><img src="/img/${esc(b.photo.file)}" alt="${esc(b.name)}" loading="lazy" decoding="async">${caption ? `<figcaption>${esc(b.name)}. Photo: ${esc(b.photo.credit)}</figcaption>` : ""}</figure>`;
-  return medal(p, size);
+  return `<figure class="spic art">${poster(p, size, esc)}${caption ? `<figcaption>Original BuddySurf artwork: ${esc(p.board.name)}</figcaption>` : ""}</figure>`;
 };
 const paras = a => a.map(t => `<p>${esc(t)}</p>`).join("");
 
@@ -224,7 +223,7 @@ SHAPERS.forEach((p, i) => {
     desc: `${p.tagline} ${p.name}'s story, shaping style and most popular board.`.slice(0, 158),
     ld: { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: p.name, ...(p.nick ? { alternateName: p.nick } : {}), jobTitle: "Surfboard shaper", description: p.tagline, worksFor: { "@type": "Organization", name: p.label } } },
     body: `<section class="band shead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/shapers/">The 20 greatest shapers</a> › No. ${p.rank}</nav>
-    <div class="sh-top">${shaperPic(p, 140, true)}<div><h1>${esc(p.name)}${p.nick ? ` <small>"${esc(p.nick)}"</small>` : ""}</h1><p class="lede">${esc(p.tagline)}</p><p class="meta">${esc(p.life)} · ${esc(p.from)}</p></div></div>
+    <div class="sh-top">${shaperPic(p, 170, true)}<div><h1>${esc(p.name)}${p.nick ? ` <small>"${esc(p.nick)}"</small>` : ""}</h1><p class="lede">${esc(p.tagline)}</p><p class="meta">${esc(p.life)} · ${esc(p.from)}</p></div></div>
     <dl class="quick">${p.quick.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></section>
   <div class="stripes" aria-hidden="true"></div>
   <section class="band"><div class="wrap sh-body"><article class="prose">
