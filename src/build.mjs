@@ -100,16 +100,41 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 const pages = [];
 const add = (p, html) => pages.push([p, html]);
 
+// Home hero carousel: the reviews pitch, then shaper stories and break guides you can swipe through.
+// Picks rotate weekly (at build time) so the homepage stays fresh between deploys.
+const BREAKS = JSON.parse(fs.readFileSync(path.join(root, "data/breaks.json"), "utf8")).filter(b => b.photo);
+function heroCarousel() {
+  const wk = Math.floor(Date.now() / 6048e5), sh = i => SHAPERS[(wk * 3 + i * 7) % SHAPERS.length], br = i => BREAKS[(wk * 5 + i * 17) % BREAKS.length];
+  const slide = (n, kicker, inner, art, cls = "") => `<div class="slide${cls}" role="group" aria-roledescription="slide" aria-label="${n} of 5: ${esc(kicker)}" id="hs-${n}"><div class="wrap">${inner}${art}</div></div>`;
+  const shaper = (p, n) => slide(n, `Shaper story: ${p.name}`, `<div class="copy"><span class="kick">Shaper story · No. ${p.rank} of ${SHAPERS.length}</span>
+   <h2 class="h1">${esc(p.name)}</h2><p class="sub">${esc(p.life)} · ${esc(p.label)}</p><p>${esc(p.tagline)}</p>
+   <div class="row"><a class="btn solid" href="/shapers/${esc(p.slug)}/">Read the story</a><a class="btn" href="/shapers/">All ${SHAPERS.length} shapers</a></div></div>`,
+    `<a class="art poster-art" href="/shapers/${esc(p.slug)}/" tabindex="-1">${poster(p, 380, esc)}</a>`, " s-shaper");
+  const brk = (b, n) => slide(n, `Break guide: ${b.name}`, `<div class="copy"><span class="kick">Break guide · ${esc(b.region)}</span>
+   <h2 class="h1">${esc(b.name)}</h2><p class="sub">${esc(b.area)}, ${esc(b.country)}</p>
+   <dl class="facts"><div><dt>Wave</dt><dd>${esc(b.kind)}, ${esc(b.dir)}</dd></div><div><dt>Level</dt><dd>${esc(b.level)}</dd></div><div><dt>Season</dt><dd>${esc(b.season)}</dd></div><div><dt>Size</dt><dd>${esc(b.size)}</dd></div></dl>
+   <div class="row"><a class="btn solid" href="/breaks/${esc(b.id)}/">Read the guide</a><a class="btn" href="/breaks/">World map of breaks</a></div></div>`,
+    `<figure class="art photo-art"><a href="/breaks/${esc(b.id)}/" tabindex="-1"><img src="/img/breaks/${esc(b.photo.file)}.jpg" alt="${esc(b.photo.caption)}" width="${b.photo.w}" height="${b.photo.h}" loading="lazy" decoding="async"></a>
+   <figcaption>Photo: <a href="${esc(b.photo.source)}" target="_blank" rel="noopener">${esc(b.photo.credit)}</a>, ${esc(b.photo.license)}</figcaption></figure>`, " s-break");
+  const first = slide(1, "Board reviews", `<div class="copy">
+   <h1>Real reviews of real boards, from the people who ride them</h1>
+   <p>BuddySurf is a crew of everyday surfers comparing notes on the boards in our quivers. Find out how a board paddles, where it shines and where it struggles before you buy.</p>
+   <div class="row"><a class="btn solid" href="/boards/">Browse board reviews</a><a class="btn" href="/review/">Review your board</a></div></div>`, HERO, " s-reviews");
+  const labels = ["Board reviews", sh(0).name, br(0).name, sh(1).name, br(1).name];
+  return `<section class="band hero hcar" aria-roledescription="carousel" aria-label="Featured on BuddySurf">
+  <div class="track" tabindex="0">${first}${shaper(sh(0), 2)}${brk(br(0), 3)}${shaper(sh(1), 4)}${brk(br(1), 5)}</div>
+  <div class="hnav wrap"><button class="arr prev" type="button" aria-label="Previous slide">‹</button>
+   <div class="dots">${labels.map((l, i) => `<button type="button" aria-label="Show slide ${i + 1}: ${esc(l)}"${i ? "" : ' aria-current="true"'} data-i="${i}"></button>`).join("")}</div>
+   <button class="arr next" type="button" aria-label="Next slide">›</button></div></section>`;
+}
+
 // Home
 const byRating = [...boards].sort((a, b) => b.rating - a.rating);
 add("/", layout({
   path: "/", title: "BuddySurf: honest surfboard reviews from real surfers",
   desc: "Longboard and mid-length surfboard reviews with grades, sub-scores and ride notes from the BuddySurf crew and community.",
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: "BuddySurf", url: SITE },
-  body: `<section class="band hero"><div class="wrap"><div class="copy">
-   <h1>Real reviews of real boards, from the people who ride them</h1>
-   <p>BuddySurf is a crew of everyday surfers comparing notes on the boards in our quivers. Find out how a board paddles, where it shines and where it struggles before you buy.</p>
-   <div class="row"><a class="btn solid" href="/boards/">Browse board reviews</a><a class="btn" href="/review/">Review your board</a></div></div>${HERO}</div></section>
+  body: `${heroCarousel()}
   <div class="stripes" aria-hidden="true"></div>
   <section class="band"><div class="wrap"><div class="head"><h2>Our whole rack!</h2><a class="back" href="/boards/">Filter and search reviews</a></div>
    <div class="side"><div class="grid g2">${byRating.map(card).join("")}</div>
