@@ -94,8 +94,8 @@ function savedList(el) {
 // ---------- board list filters ----------
 function initFilters() {
   const res = $("#results"); if (!res) return;
-  const st = { type: "All", q: "", len: "", lvl: "", wave: "", sort: "top", group: "brand" };
-  const cards = $$(".card", res), sections = $$(".brandsec", res); let flat = null;
+  const st = { type: "All", q: "", len: "", lvl: "", wave: "", sort: "top" };
+  const cards = $$(".card", res);
   const apply = () => {
     const show = cards.filter(c => {
       const d = c.dataset, L = +d.len, [l0, l1] = d.lv.split(",").map(Number), [w0, w1] = d.wv.split(",").map(Number);
@@ -105,26 +105,14 @@ function initFilters() {
         && (!st.wave || (st.wave === "small" ? w0 <= 2 : st.wave === "mid" ? w0 <= 5 && w1 >= 3 : w1 >= 6));
     });
     const cmp = st.sort === "top" ? (a, b) => b.dataset.rating - a.dataset.rating : st.sort === "name" ? (a, b) => a.dataset.name.localeCompare(b.dataset.name) : (a, b) => b.dataset.date.localeCompare(a.dataset.date);
-    cards.forEach(c => c.hidden = true); show.sort(cmp);
-    if (st.group === "brand") {
-      res.className = "grouped";
-      sections.forEach(sec => { const g = $(".grid", sec); const mine = show.filter(c => c.dataset.brand === sec.dataset.brand); mine.forEach(c => { c.hidden = false; g.appendChild(c); }); sec.hidden = !mine.length; res.appendChild(sec); });
-      if (flat) flat.hidden = true;
-    } else {
-      res.className = "";
-      sections.forEach(sec => sec.hidden = true);
-      if (!flat) { flat = document.createElement("div"); flat.className = "grid"; res.appendChild(flat); }
-      flat.hidden = false; show.forEach(c => { c.hidden = false; flat.appendChild(c); });
-    }
-    const nb = new Set(show.map(c => c.dataset.brand)).size;
-    $("#count").textContent = `${show.length} review${show.length === 1 ? "" : "s"} from ${nb} brand${nb === 1 ? "" : "s"}`; $("#none").hidden = !!show.length;
-    const nav = $(".brandnav"); if (nav) nav.hidden = st.group !== "brand";
+    cards.forEach(c => c.hidden = true); show.sort(cmp).forEach(c => { c.hidden = false; res.appendChild(c); });
+    $("#count").textContent = `${show.length} review${show.length === 1 ? "" : "s"}`; $("#none").hidden = !!show.length;
   };
   let qt = null; const logQ = () => { clearTimeout(qt); qt = null; if (st.q.length >= 2) track("search", { q: st.q }); };
   $$(".chip").forEach(c => c.addEventListener("click", () => { st.type = c.dataset.type; $$(".chip").forEach(b => b.setAttribute("aria-pressed", b === c)); apply(); track("filter", { q: "type:" + st.type }); }));
   $("#q").addEventListener("input", e => { st.q = e.target.value.toLowerCase().trim(); apply(); clearTimeout(qt); qt = setTimeout(logQ, 1500); });
   $("#q").addEventListener("blur", () => { if (qt) logQ(); });
-  ["len", "lvl", "wave", "sort", "group"].forEach(k => $("#" + k).addEventListener("change", e => { st[k] = e.target.value; apply(); if (e.target.value) track("filter", { q: k + ":" + e.target.value }); }));
+  ["len", "lvl", "wave", "sort"].forEach(k => $("#" + k).addEventListener("change", e => { st[k] = e.target.value; apply(); if (e.target.value) track("filter", { q: k + ":" + e.target.value }); }));
 }
 
 // ---------- breaks map + region filter ----------

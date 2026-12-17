@@ -40,11 +40,6 @@ header{border-bottom-color:#e23b2f}footer{border-top-color:#e23b2f}
 .days{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:2px solid var(--line);margin:0 0 28px}.days i{flex:1;min-height:2px;background:var(--red);border-radius:2px 2px 0 0}
 .scols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin:0 0 24px}.scols>div{border-top:2px solid var(--line);padding-top:10px}.scols h3{margin:0 0 8px}.scols .bar{grid-template-columns:minmax(0,1.4fr) 1fr 44px}.scols .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* ---- brands on the board list ---- */
-.grouped{display:block}
-.brandsec{margin:0 0 40px}.brandhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px double var(--line);padding-bottom:8px;margin-bottom:16px}
-.brandhead h2{margin:0}.brandhead p{margin:4px 0 0;max-width:46em}
-.brandnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 24px;font-size:14px}.brandnav a{color:var(--denim)}
 /* ---- breaks ---- */
 .mapbox{border:2px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px;background:#e8eef3}
 .mapbox.small{margin-top:18px}
@@ -74,5 +69,4 @@ header{border-bottom-color:#e23b2f}footer{border-top-color:#e23b2f}
 .strip a{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none}
 .strip a img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.strip a:hover img{transform:scale(1.05)}
 .strip a span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,#000a);font-weight:700;font-size:15px}
-.crumbs a,.brandnav a{padding:0;min-height:0;display:inline}
-label.inline{display:flex;flex-direction:row;align-items:center;gap:8px}
+.crumbs a{padding:0;min-height:0;display:inline}

@@ -31,7 +31,7 @@ function pic(r, h, eager) {
   if (r.photo) return `<img class="ph" src="/img/${esc(r.photo.file)}" alt="${esc(r.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="height:${h}px">`;
   return `<svg viewBox="0 0 300 80" style="width:100%;height:${h > 200 ? 130 : 70}px" aria-hidden="true"><path d="M12 30 C60 13 160 13 160 13 C220 13 268 25 290 40 C268 55 220 67 160 67 C120 67 60 67 12 50Z" fill="#fffaf0" stroke="#1d2f55" stroke-width="2"/></svg>`;
 }
-const cardData = r => { const L = lenFt(r) || 0; return `data-id="${esc(r.id)}" data-type="${esc(r.type)}" data-len="${L.toFixed(2)}" data-lv="${(r.lv || [1, 4]).join(",")}" data-wv="${(r.wv || [1, 6]).join(",")}" data-rating="${r.rating}" data-date="${esc(r.date)}" data-name="${esc(r.name)}" data-brand="${esc(shaperName(r))}" data-text="${esc([r.name, r.shaper, r.waves, r.breaks, r.type].join(" ").toLowerCase())}"`; };
+const cardData = r => { const L = lenFt(r) || 0; return `data-id="${esc(r.id)}" data-type="${esc(r.type)}" data-len="${L.toFixed(2)}" data-lv="${(r.lv || [1, 4]).join(",")}" data-wv="${(r.wv || [1, 6]).join(",")}" data-rating="${r.rating}" data-date="${esc(r.date)}" data-name="${esc(r.name)}" data-text="${esc([r.name, r.shaper, r.waves, r.breaks, r.type].join(" ").toLowerCase())}"`; };
 const card = r => `<a class="card" href="/boards/${esc(r.id)}/" ${cardData(r)}><div class="bd">${pic(r, 170)}</div>
   <div class="row" style="margin:0;gap:8px;justify-content:space-between;align-items:center"><span class="tag">${esc(r.type)}</span>${stars(r.rating)}</div>
   <h3>${esc(r.name)}</h3><div class="meta">${esc(r.shaper)} · ${esc(r.dims)}</div><div class="cs" data-cs="${esc(r.id)}">Crew grade ${r.rating}/10</div><p style="margin:0">${esc(r.verdict)}</p>
@@ -53,24 +53,8 @@ function alsoConsider(r) {
     .sort((a, b) => a.d - b.d || b.x.rating - a.x.rating).slice(0, 3).map(o => o.x);
 }
 
-// ---------- brands ----------
-const BRANDS = {
-  "Steve Walden": "Steve Walden's longboards, led by the Magic Model he developed in the early 1980s, built in production by Surftech.",
-  "Ben and Duke Aipa": "Hawaiian shaper Ben Aipa, credited with the stinger, and his son Duke, who carries on the Aipa label. Built by Surftech.",
-  "Gerry Lopez": "Gerry Lopez's Glider and longboard designs, built by Surftech.",
-  "Donald Takayama": "Hawaiian-born shaper Donald Takayama's noseriders and logs, built by Surftech.",
-  "Marc Andreini": "Marc Andreini's hand-shaped logs, mids and step-decks from California.",
-  "Grant Noble": "Grant Noble's California longboards and mid-lengths.",
-  "Rich Harbour": "Rich Harbour's Seal Beach longboard designs, built by Surftech.",
-  "Catch Surf": "California soft-top boards built to be ridden anywhere.",
-  "CJ Nelson Designs": "Logs and mid-lengths from longboard champion CJ Nelson, built by Thunderbolt.",
-  "Becker Surfboards": "The Southern California surf shop label from Hermosa Beach.",
-};
-const brandGroups = list => { const g = {}; for (const r of list) (g[shaperName(r)] ||= []).push(r); return Object.entries(g).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])); };
-const brandSection = ([name, list]) => `<section class="brandsec" id="b-${slug(name)}" data-brand="${esc(name)}"><div class="brandhead"><div><h2>${esc(name)}</h2><p class="meta">${esc(BRANDS[name] || "")}</p></div><a class="back" href="/shapers/${slug(name)}/">${list.length} board${list.length > 1 ? "s" : ""} · brand page</a></div><div class="grid">${list.sort((a, b) => b.rating - a.rating).map(card).join("")}</div></section>`;
-
 // ---------- layout ----------
-const NAV = [["/", "Home"], ["/boards/", "Boards"], ["/breaks/", "Breaks"], ["/camps/", "Surf camps"], ["/community/", "Community"]];
+const NAV = [["/", "Home"], ["/boards/", "Board reviews"], ["/breaks/", "Breaks"], ["/camps/", "Surf camps"], ["/community/", "Community"]];
 function layout({ path: p, title, desc, body, ld, image, noindex }) {
   const canon = url(p);
   return `<!DOCTYPE html>
@@ -142,18 +126,17 @@ add("/", layout({
 
 // Board list
 add("/boards/", layout({
-  path: "/boards/", title: "Surfboard reviews by brand: longboards and mid-lengths | BuddySurf",
+  path: "/boards/", title: "Surfboard reviews: longboards and mid-lengths | BuddySurf",
   desc: `${boards.length} surfboard reviews with grades out of 10, sub-scores for paddle, glide, turns and forgiveness, and ride notes.`,
-  body: `<section class="band"><div class="wrap"><div class="head"><div><h1>Board reviews by brand</h1><p class="meta" style="margin:0">Every board on our rack, catalogued by brand. Filter by type, length, level or wave size, or switch to one list.</p></div><a class="btn solid" href="/review/">Write a review</a></div>
+  body: `<section class="band"><div class="wrap"><div class="head"><div><h1>Board reviews</h1><p class="meta" style="margin:0">Honest takes on longboards, mids and everything in between.</p></div><a class="btn solid" href="/review/">Write a review</a></div>
    <div class="filters" role="group" aria-label="Filter by board type">${["All", ...TYPES].map(t => `<button class="chip" data-type="${t}" aria-pressed="${t === "All"}">${t}</button>`).join("")}</div>
    <div class="filters"><input id="q" type="search" placeholder="Search board, shaper or wave" aria-label="Search reviews">
    <select id="len" aria-label="Board length"><option value="">Any length</option><option value="s">Under 8'6"</option><option value="m">8'6" to 9'5"</option><option value="l">9'6" and longer</option></select>
    <select id="lvl" aria-label="Your level"><option value="">Any level</option>${LEVELS.slice(0, 3).map((l, i) => `<option value="${i + 1}">${l}</option>`).join("")}</select>
    <select id="wave" aria-label="Wave size"><option value="">Any waves</option><option value="small">Knee to waist (1 to 2 ft)</option><option value="mid">Chest to head (3 to 5 ft)</option><option value="big">Overhead (6 ft+)</option></select>
    <select id="sort" aria-label="Sort reviews"><option value="top">Top rated</option><option value="new">Newest first</option><option value="name">Board name A to Z</option></select></div>
-   <div class="row" style="justify-content:space-between;align-items:center;margin:0"><p class="meta" id="count" style="margin:0">${boards.length} reviews from ${brandGroups(boards).length} brands</p><label class="meta inline">View <select id="group" aria-label="Group boards"><option value="brand">By brand</option><option value="all">All boards</option></select></label></div>
-   <nav class="brandnav" aria-label="Jump to brand">${brandGroups(boards).map(([n, l]) => `<a href="#b-${slug(n)}">${esc(n)} (${l.length})</a>`).join("")}</nav>
-   <div class="grouped" id="results">${brandGroups(boards).map(brandSection).join("")}</div>
+   <p class="meta" id="count">${boards.length} reviews</p>
+   <div class="grid" id="results">${byRating.map(card).join("")}</div>
    <div class="msg" id="none" hidden>No reviews match that yet. <a href="/review/">Be the first to review one.</a></div>
    <h2 style="margin-top:48px">Community boards</h2><div class="grid" id="cboards"><p class="meta">Boards added by the community show up here once approved.</p></div>
   </div></section>`
@@ -206,7 +189,7 @@ for (const r of boards) (shapers[shaperSlug(r)] ||= { name: shaperName(r), board
 for (const [s, v] of Object.entries(shapers)) {
   add(`/shapers/${s}/`, layout({ path: `/shapers/${s}/`, title: `${v.name} surfboard reviews | BuddySurf`,
     desc: `Reviews of ${v.boards.length} ${v.name} board${v.boards.length > 1 ? "s" : ""}: ${v.boards.map(b => b.name).join(", ")}.`.slice(0, 158),
-    body: `<section class="band"><div class="wrap"><nav class="crumbs"><a href="/boards/">Board reviews</a> › Shapers</nav><h1>${esc(v.name)} surfboard reviews</h1>${BRANDS[v.name] ? `<p style="max-width:44em">${esc(BRANDS[v.name])}</p>` : ""}
+    body: `<section class="band"><div class="wrap"><nav class="crumbs"><a href="/boards/">Board reviews</a> › Shapers</nav><h1>${esc(v.name)} surfboard reviews</h1>
     <p class="meta">${v.boards.length} board${v.boards.length > 1 ? "s" : ""} reviewed, sorted by grade.</p><div class="grid">${v.boards.sort((a, b) => b.rating - a.rating).map(card).join("")}</div></div></section>` }));
 }
 
@@ -227,7 +210,7 @@ for (const [s, t, d, f, score] of GUIDES) {
 }
 add("/guides/", layout({ path: "/guides/", title: "Surfboard buying guides | BuddySurf", desc: "Which board should you ride? Guides built from our surfboard reviews.",
   body: `<section class="band"><div class="wrap"><h1>Guides</h1><div class="grid">${GUIDES.map(([s, t, d]) => `<a class="card" href="/guides/${s}/"><h2 class="h3">${esc(t)}</h2><p style="margin:0">${esc(d)}</p></a>`).join("")}</div>
-  <h2 style="margin-top:40px">Reviews by brand</h2><ul class="cols">${Object.entries(shapers).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([s, v]) => `<li><a href="/shapers/${s}/">${esc(v.name)}</a> (${v.boards.length})</li>`).join("")}</ul></div></section>` }));
+  <h2 style="margin-top:40px">Reviews by shaper</h2><ul class="cols">${Object.entries(shapers).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([s, v]) => `<li><a href="/shapers/${s}/">${esc(v.name)}</a> (${v.boards.length})</li>`).join("")}</ul></div></section>` }));
 
 // How we review
 add("/how-we-review/", layout({ path: "/how-we-review/", title: "How we review surfboards | BuddySurf", desc: "Who rides the boards, what the grades and sub-scores mean, our disclosure and the community posting guidelines.",
@@ -303,7 +286,7 @@ add("/community/", layout({ path: "/community/", title: "Community | BuddySurf",
 add("/404.html", layout({ path: "/404.html", title: "Wipeout: page not found | BuddySurf", desc: "Page not found.", noindex: true,
   body: `<section class="band"><div class="wrap"><h1>Wipeout</h1><p>That page washed away. Try the <a href="/boards/">board reviews</a> or the <a href="/">home page</a>.</p></div></section>` }));
 
-const travel = travelPages({ root, add, layout, esc, url });
+travelPages({ root, add, layout, esc, url });
 
 // ---------- write ----------
 fs.rmSync(out, { recursive: true, force: true });
