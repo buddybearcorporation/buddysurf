@@ -246,8 +246,15 @@ for (const r of boards) {
 add("/board/", layout({ path: "/board/", title: "Community board | BuddySurf", desc: "A board added by the BuddySurf community.", noindex: true,
   body: `<section class="band"><div class="wrap" id="cboard"><p class="meta">Loading board…</p></div></section>` }));
 
-// Old shaper hub URLs now redirect to brand pages (see _redirects below)
-const shaperRedirects = [...new Set(boards.map(r => `/shapers/${shaperSlug(r)}/ /brands/${r.brand}/ 301`))];
+// Shaper hubs
+const shapers = {};
+for (const r of boards) (shapers[shaperSlug(r)] ||= { name: shaperName(r), boards: [] }).boards.push(r);
+for (const [s, v] of Object.entries(shapers)) {
+  add(`/shapers/${s}/`, layout({ path: `/shapers/${s}/`, title: `${v.name} surfboard reviews | BuddySurf`,
+    desc: `Reviews of ${v.boards.length} ${v.name} board${v.boards.length > 1 ? "s" : ""}: ${v.boards.map(b => b.name).join(", ")}.`.slice(0, 158),
+    body: `<section class="band"><div class="wrap"><nav class="crumbs"><a href="/boards/">Board reviews</a> › Shapers</nav><h1>${esc(v.name)} surfboard reviews</h1>
+    <p class="meta">${v.boards.length} board${v.boards.length > 1 ? "s" : ""} reviewed, sorted by grade.</p><div class="grid">${v.boards.sort((a, b) => b.rating - a.rating).map(card).join("")}</div></div></section>` }));
+}
 
 // Guides ("best for" hubs)
 const GUIDES = [
@@ -266,7 +273,7 @@ for (const [s, t, d, f, score] of GUIDES) {
 }
 add("/guides/", layout({ path: "/guides/", title: "Surfboard buying guides | BuddySurf", desc: "Which board should you ride? Guides built from our surfboard reviews.",
   body: `<section class="band"><div class="wrap"><h1>Guides</h1><div class="grid">${GUIDES.map(([s, t, d]) => `<a class="card" href="/guides/${s}/"><h2 class="h3">${esc(t)}</h2><p style="margin:0">${esc(d)}</p></a>`).join("")}</div>
-  <h2 style="margin-top:40px">Reviews by brand</h2><ul class="cols">${brands.map(b => `<li><a href="/brands/${b.slug}/">${esc(b.name)}</a> (${b.reviewed.length} reviewed, ${b.catalog.length} models)</li>`).join("")}</ul></div></section>` }));
+  <h2 style="margin-top:40px">Reviews by shaper</h2><ul class="cols">${Object.entries(shapers).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([s, v]) => `<li><a href="/shapers/${s}/">${esc(v.name)}</a> (${v.boards.length})</li>`).join("")}</ul></div></section>` }));
 
 // How we review
 add("/how-we-review/", layout({ path: "/how-we-review/", title: "How we review surfboards | BuddySurf", desc: "Who rides the boards, what the grades and sub-scores mean, our disclosure and the community posting guidelines.",
@@ -355,6 +362,5 @@ fs.writeFileSync(path.join(out, "styles.css"), fs.readFileSync(path.join(root, "
 fs.writeFileSync(path.join(out, "config.js"), `window.BS_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "https://dglgyedsmqfdyggcdcfj.supabase.co", supabaseKey: process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnbGd5ZWRzbXFmZHlnZ2NkY2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNTE1MTksImV4cCI6MjExMTgyNzUxOX0.OT_dEiovKEK-vjwAYklcPOmjbVSRgiAz4MZ2wudGFiw", google: process.env.GOOGLE_AUTH === "true", boards: boards.map(b => ({ id: b.id, name: b.name })) }).replace(/</g, "\\u003c")};`);
 const indexable = pages.filter(([p, h]) => !h.includes('name="robots" content="noindex"')).map(([p]) => p);
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `<url><loc>${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(out, "_redirects"), shaperRedirects.join("\n") + "\n");
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nDisallow: /account/\nDisallow: /moderate/\nDisallow: /stats/\nDisallow: /login/\nSitemap: ${url("/sitemap.xml")}\n`);
 console.log(`Built ${pages.length} pages into dist/ for ${SITE}`);
