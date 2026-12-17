@@ -3,12 +3,15 @@
 // The Supabase defaults below are the project's public anon key and URL (safe to publish; access is enforced by row-level security).
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "dist");
 const SITE = (process.env.SITE_URL || "https://buddy.surf").replace(/\/$/, "");
 const boards = JSON.parse(fs.readFileSync(path.join(root, "data/boards.json"), "utf8"));
+// Shaper profiles: data/shapers/*.mjs, each exporting an array. Sorted by rank.
+const SHAPERS = (await Promise.all(fs.readdirSync(path.join(root, "data/shapers")).filter(f => f.endsWith(".mjs")).sort()
+  .map(f => import(pathToFileURL(path.join(root, "data/shapers", f)).href)))).flatMap(m => m.default).sort((a, b) => a.rank - b.rank);
 const HERO = fs.readFileSync(path.join(root, "src/hero.svg"), "utf8");
 const TYPES = ["Shortboard", "Fish", "Mid-length", "Longboard", "Groveler", "Step-up"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced", "Expert"];
@@ -52,7 +55,7 @@ function alsoConsider(r) {
 }
 
 // ---------- layout ----------
-const NAV = [["/", "Home"], ["/boards/", "Board reviews"], ["/review/", "Write a review"], ["/community/", "Community"]];
+const NAV = [["/", "Home"], ["/boards/", "Board reviews"], ["/shapers/", "Shapers"], ["/review/", "Write a review"], ["/community/", "Community"]];
 function layout({ path: p, title, desc, body, ld, image, noindex }) {
   const canon = url(p);
   return `<!DOCTYPE html>
@@ -182,12 +185,53 @@ add("/board/", layout({ path: "/board/", title: "Community board | BuddySurf", d
 // Shaper hubs
 const shapers = {};
 for (const r of boards) (shapers[shaperSlug(r)] ||= { name: shaperName(r), boards: [] }).boards.push(r);
+const profileBySlug = Object.fromEntries(SHAPERS.flatMap(p => [p.slug, ...(p.hubs || [])].map(h => [h, p])));
 for (const [s, v] of Object.entries(shapers)) {
+  if (SHAPERS.some(p => p.slug === s)) continue; // the profile page at this address lists these boards
+  const prof = profileBySlug[s];
   add(`/shapers/${s}/`, layout({ path: `/shapers/${s}/`, title: `${v.name} surfboard reviews | BuddySurf`,
     desc: `Reviews of ${v.boards.length} ${v.name} board${v.boards.length > 1 ? "s" : ""}: ${v.boards.map(b => b.name).join(", ")}.`.slice(0, 158),
     body: `<section class="band"><div class="wrap"><nav class="crumbs"><a href="/boards/">Board reviews</a> › Shapers</nav><h1>${esc(v.name)} surfboard reviews</h1>
-    <p class="meta">${v.boards.length} board${v.boards.length > 1 ? "s" : ""} reviewed, sorted by grade.</p><div class="grid">${v.boards.sort((a, b) => b.rating - a.rating).map(card).join("")}</div></div></section>` }));
+    <p class="meta">${v.boards.length} board${v.boards.length > 1 ? "s" : ""} reviewed, sorted by grade.${prof ? ` Read our profile of <a href="/shapers/${prof.slug}/">${esc(prof.name)}</a>.` : ""}</p><div class="grid">${v.boards.sort((a, b) => b.rating - a.rating).map(card).join("")}</div></div></section>` }));
 }
+
+// Shaper profiles: /shapers/ index plus one long-form page per shaper
+const initials = n => n.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join("");
+const medal = (p, size) => `<svg class="medal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#d1302a"/><circle cx="60" cy="60" r="48" fill="none" stroke="#f4ead6" stroke-width="2" stroke-dasharray="4 4"/><circle cx="60" cy="60" r="40" fill="#1d2f55"/><text x="60" y="70" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="30" fill="#f4ead6">${esc(initials(p.name))}</text><text x="60" y="23" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="700" font-size="11" fill="#f4ead6">No. ${p.rank}</text></svg>`;
+const paras = a => a.map(t => `<p>${esc(t)}</p>`).join("");
+
+add("/shapers/", layout({ path: "/shapers/", title: "The 20 greatest surfboard shapers in the world | BuddySurf",
+  desc: "Profiles of the 20 most influential surfboard shapers: their stories, shaping styles and most popular boards, from Dick Brewer to Hayden Cox.",
+  ld: { "@context": "https://schema.org", "@type": "ItemList", name: "The 20 greatest surfboard shapers", itemListElement: SHAPERS.map(p => ({ "@type": "ListItem", position: p.rank, url: url(`/shapers/${p.slug}/`), name: p.name })) },
+  body: `<section class="band"><div class="wrap prose-wide"><h1>The 20 greatest shapers in the world</h1>
+  <p>Every board you ride carries ideas from a handful of people. These are the twenty shapers we think shaped surfing the most, from the balsa pioneers of the 1950s to the designers behind today's best-selling boards. Each profile covers their story, how they shape and the board they're best known for.</p>
+  <p class="note">Our ranking weighs influence on design, the surfers and titles their boards carried, and how many people ride their ideas today. Disagree? Tell us in the <a href="/community/">community</a>.</p>
+  <ol class="shlist">${SHAPERS.map(p => `<li><a href="/shapers/${p.slug}/">${medal(p, 72)}<span><b>${p.rank}. ${esc(p.name)}</b><span class="meta">${esc(p.label)} · ${esc(p.from.split(/[;,(]/)[0])}</span><span>${esc(p.tagline)}</span><span class="sig">Best known for: ${esc(p.board.name)}</span></span></a></li>`).join("")}</ol>
+  </div></section>` }));
+
+SHAPERS.forEach((p, i) => {
+  const prev = SHAPERS[i - 1], next = SHAPERS[i + 1];
+  const reviewed = boards.filter(b => [p.slug, ...(p.hubs || [])].includes(shaperSlug(b))).sort((a, b) => b.rating - a.rating);
+  add(`/shapers/${p.slug}/`, layout({ path: `/shapers/${p.slug}/`, title: `${p.name}: shaper profile, style and best-known board | BuddySurf`,
+    desc: `${p.tagline} ${p.name}'s story, shaping style and most popular board.`.slice(0, 158),
+    ld: { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: p.name, ...(p.nick ? { alternateName: p.nick } : {}), jobTitle: "Surfboard shaper", description: p.tagline, worksFor: { "@type": "Organization", name: p.label } } },
+    body: `<section class="band shead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/shapers/">The 20 greatest shapers</a> › No. ${p.rank}</nav>
+    <div class="sh-top">${medal(p, 120)}<div><h1>${esc(p.name)}${p.nick ? ` <small>"${esc(p.nick)}"</small>` : ""}</h1><p class="lede">${esc(p.tagline)}</p><p class="meta">${esc(p.life)} · ${esc(p.from)}</p></div></div>
+    <dl class="quick">${p.quick.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></section>
+  <div class="stripes" aria-hidden="true"></div>
+  <section class="band"><div class="wrap sh-body"><article class="prose">
+    <h2 id="bio">1. The story</h2>${paras(p.bio)}
+    <h2 id="style">2. Shaping style</h2><p>${esc(p.styles.intro)}</p>
+    <div class="traits">${p.styles.traits.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
+    <h2 id="board">3. Most popular board</h2>
+    <div class="pop"><div class="pop-h"><span class="tag">${esc(p.board.year)}</span><h3>${esc(p.board.name)}</h3></div>${paras(p.board.story)}<p class="why"><b>Why it mattered:</b> ${esc(p.board.why)}</p></div>
+    <h2 id="facts">Did you know?</h2><ul class="dyk">${p.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+    ${reviewed.length ? `<h2 id="rack">On the BuddySurf rack</h2><p>We've reviewed ${reviewed.length} board${reviewed.length > 1 ? "s" : ""} from ${esc(p.name.split(" ")[0])}'s designs.</p><div class="grid">${reviewed.map(card).join("")}</div>` : ""}
+    <h2 class="h3" style="font-size:17px;margin-top:36px">Sources</h2><ul class="meta">${p.sources.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+    <nav class="pn" aria-label="More shapers">${prev ? `<a href="/shapers/${prev.slug}/">‹ No. ${prev.rank} ${esc(prev.name)}</a>` : "<span></span>"}<a href="/shapers/">All 20</a>${next ? `<a href="/shapers/${next.slug}/">No. ${next.rank} ${esc(next.name)} ›</a>` : "<span></span>"}</nav>
+  </article>
+  <aside class="toc"><b>On this page</b><a href="#bio">The story</a><a href="#style">Shaping style</a><a href="#board">Most popular board</a><a href="#facts">Did you know?</a>${reviewed.length ? '<a href="#rack">On our rack</a>' : ""}</aside></div></section>` }));
+});
 
 // Guides ("best for" hubs)
 const GUIDES = [
