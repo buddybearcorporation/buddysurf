@@ -198,6 +198,14 @@ for (const [s, v] of Object.entries(shapers)) {
 // Shaper profiles: /shapers/ index plus one long-form page per shaper
 const initials = n => n.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).slice(0, 2).join("");
 const medal = (p, size) => `<svg class="medal" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#d1302a"/><circle cx="60" cy="60" r="48" fill="none" stroke="#f4ead6" stroke-width="2" stroke-dasharray="4 4"/><circle cx="60" cy="60" r="40" fill="#1d2f55"/><text x="60" y="70" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="30" fill="#f4ead6">${esc(initials(p.name))}</text><text x="60" y="23" text-anchor="middle" font-family="Work Sans, sans-serif" font-weight="700" font-size="11" fill="#f4ead6">No. ${p.rank}</text></svg>`;
+const reviewedFor = p => boards.filter(b => [p.slug, ...(p.hubs || [])].includes(shaperSlug(b))).sort((a, b) => b.rating - a.rating);
+// Portrait (p.photo: {file in public/img/shapers/, credit, license, link}) if we have one, else a photo of their board from our rack, else the medal.
+const shaperPic = (p, size, caption) => {
+  if (p.photo) return `<figure class="spic"><img src="/img/shapers/${esc(p.photo.file)}" alt="${esc(p.name)}" width="${size}" height="${size}" loading="lazy" decoding="async">${caption ? `<figcaption>Photo: ${p.photo.link ? `<a href="${esc(p.photo.link)}" target="_blank" rel="noopener">${esc(p.photo.credit)}</a>` : esc(p.photo.credit)}${p.photo.license ? `, ${esc(p.photo.license)}` : ""}</figcaption>` : ""}</figure>`;
+  const b = reviewedFor(p).find(b => b.photo);
+  if (b) return `<figure class="spic board" style="--s:${size}px"><img src="/img/${esc(b.photo.file)}" alt="${esc(b.name)}" loading="lazy" decoding="async">${caption ? `<figcaption>${esc(b.name)}. Photo: ${esc(b.photo.credit)}</figcaption>` : ""}</figure>`;
+  return medal(p, size);
+};
 const paras = a => a.map(t => `<p>${esc(t)}</p>`).join("");
 
 add("/shapers/", layout({ path: "/shapers/", title: "The 20 greatest surfboard shapers in the world | BuddySurf",
@@ -206,17 +214,17 @@ add("/shapers/", layout({ path: "/shapers/", title: "The 20 greatest surfboard s
   body: `<section class="band"><div class="wrap prose-wide"><h1>The 20 greatest shapers in the world</h1>
   <p>Every board you ride carries ideas from a handful of people. These are the twenty shapers we think shaped surfing the most, from the balsa pioneers of the 1950s to the designers behind today's best-selling boards. Each profile covers their story, how they shape and the board they're best known for.</p>
   <p class="note">Our ranking weighs influence on design, the surfers and titles their boards carried, and how many people ride their ideas today. Disagree? Tell us in the <a href="/community/">community</a>.</p>
-  <ol class="shlist">${SHAPERS.map(p => `<li><a href="/shapers/${p.slug}/">${medal(p, 72)}<span><b>${p.rank}. ${esc(p.name)}</b><span class="meta">${esc(p.label)} · ${esc(p.from.split(/[;,(]/)[0])}</span><span>${esc(p.tagline)}</span><span class="sig">Best known for: ${esc(p.board.name)}</span></span></a></li>`).join("")}</ol>
+  <ol class="shlist">${SHAPERS.map(p => `<li><a href="/shapers/${p.slug}/">${shaperPic(p, 72)}<span><b>${p.rank}. ${esc(p.name)}</b><span class="meta">${esc(p.label)} · ${esc(p.from.split(/[;,(]/)[0])}</span><span>${esc(p.tagline)}</span><span class="sig">Best known for: ${esc(p.board.name)}</span></span></a></li>`).join("")}</ol>
   </div></section>` }));
 
 SHAPERS.forEach((p, i) => {
   const prev = SHAPERS[i - 1], next = SHAPERS[i + 1];
-  const reviewed = boards.filter(b => [p.slug, ...(p.hubs || [])].includes(shaperSlug(b))).sort((a, b) => b.rating - a.rating);
+  const reviewed = reviewedFor(p);
   add(`/shapers/${p.slug}/`, layout({ path: `/shapers/${p.slug}/`, title: `${p.name}: shaper profile, style and best-known board | BuddySurf`,
     desc: `${p.tagline} ${p.name}'s story, shaping style and most popular board.`.slice(0, 158),
     ld: { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: p.name, ...(p.nick ? { alternateName: p.nick } : {}), jobTitle: "Surfboard shaper", description: p.tagline, worksFor: { "@type": "Organization", name: p.label } } },
     body: `<section class="band shead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/shapers/">The 20 greatest shapers</a> › No. ${p.rank}</nav>
-    <div class="sh-top">${medal(p, 120)}<div><h1>${esc(p.name)}${p.nick ? ` <small>"${esc(p.nick)}"</small>` : ""}</h1><p class="lede">${esc(p.tagline)}</p><p class="meta">${esc(p.life)} · ${esc(p.from)}</p></div></div>
+    <div class="sh-top">${shaperPic(p, 140, true)}<div><h1>${esc(p.name)}${p.nick ? ` <small>"${esc(p.nick)}"</small>` : ""}</h1><p class="lede">${esc(p.tagline)}</p><p class="meta">${esc(p.life)} · ${esc(p.from)}</p></div></div>
     <dl class="quick">${p.quick.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></section>
   <div class="stripes" aria-hidden="true"></div>
   <section class="band"><div class="wrap sh-body"><article class="prose">

@@ -63,3 +63,7 @@ header{border-bottom-color:#e23b2f}footer{border-top-color:#e23b2f}
 @media(max-width:860px){.sh-body{grid-template-columns:1fr}.toc{display:none}}
 @media(max-width:600px){.sh-top{flex-direction:column;align-items:flex-start;gap:12px}.sh-top .medal{width:84px;height:84px}.shlist a{grid-template-columns:56px 1fr}.shlist .medal{width:56px;height:56px}.pn{flex-wrap:wrap}}
 @media print{header,footer,.cond,.toc,.pn,.stripes{display:none}.sh-body{display:block}}
+.spic{margin:0;flex:none;text-align:center}.spic img{display:block;border-radius:50%;object-fit:cover;border:4px solid var(--red);box-shadow:0 0 0 3px var(--cream),0 0 0 5px var(--navy);background:#fff}
+.spic figcaption{font-size:11.5px;color:var(--soft);max-width:180px;margin:8px auto 0;line-height:1.3}.spic figcaption a{color:inherit}
+.spic.board img{width:var(--s);height:var(--s);object-fit:contain;padding:6px;box-sizing:border-box}
+.sh-top .spic.board img{padding:10px}
