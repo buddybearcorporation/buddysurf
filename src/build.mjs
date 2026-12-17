@@ -9,10 +9,10 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "dist");
 const SITE = (process.env.SITE_URL || "https://buddy.surf").replace(/\/$/, "");
 const boards = JSON.parse(fs.readFileSync(path.join(root, "data/boards.json"), "utf8"));
-const brands = JSON.parse(fs.readFileSync(path.join(root, "data/brands.json"), "utf8"));
 const HERO = fs.readFileSync(path.join(root, "src/hero.svg"), "utf8");
 const TYPES = ["Shortboard", "Fish", "Mid-length", "Longboard", "Groveler", "Step-up"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced", "Expert"];
+const brands = JSON.parse(fs.readFileSync(path.join(root, "data/brands.json"), "utf8"));
 const CREW = { height: "6'0\"", weight: "", level: "intermediate to advanced", home: "" };
 
 // ---------- helpers ----------
@@ -358,7 +358,7 @@ for (const [p, html] of pages) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
-fs.writeFileSync(path.join(out, "styles.css"), fs.readFileSync(path.join(root, "src/base.css"), "utf8") + "\n" + fs.readFileSync(path.join(root, "src/site.css"), "utf8"));
+fs.writeFileSync(path.join(out, "styles.css"), fs.readFileSync(path.join(root, "src/base.css"), "utf8") + "\n" + fs.readFileSync(path.join(root, "src/site.css"), "utf8") + "\n" + fs.readFileSync(path.join(root, "src/brands.css"), "utf8"));
 fs.writeFileSync(path.join(out, "config.js"), `window.BS_CONFIG=${JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "https://dglgyedsmqfdyggcdcfj.supabase.co", supabaseKey: process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnbGd5ZWRzbXFmZHlnZ2NkY2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNTE1MTksImV4cCI6MjExMTgyNzUxOX0.OT_dEiovKEK-vjwAYklcPOmjbVSRgiAz4MZ2wudGFiw", google: process.env.GOOGLE_AUTH === "true", boards: boards.map(b => ({ id: b.id, name: b.name })) }).replace(/</g, "\\u003c")};`);
 const indexable = pages.filter(([p, h]) => !h.includes('name="robots" content="noindex"')).map(([p]) => p);
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `<url><loc>${url(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
