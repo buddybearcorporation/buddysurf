@@ -39,34 +39,3 @@ header{border-bottom-color:#e23b2f}footer{border-top-color:#e23b2f}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 28px}.tiles div{border:2px solid var(--line);border-radius:6px;padding:12px 14px}.tiles b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:30px;color:var(--navy)}.tiles span{font-size:14px}
 .days{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:2px solid var(--line);margin:0 0 28px}.days i{flex:1;min-height:2px;background:var(--red);border-radius:2px 2px 0 0}
 .scols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 32px;margin:0 0 24px}.scols>div{border-top:2px solid var(--line);padding-top:10px}.scols h3{margin:0 0 8px}.scols .bar{grid-template-columns:minmax(0,1.4fr) 1fr 44px}.scols .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* ---- breaks ---- */
-.mapbox{border:2px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px;background:#e8eef3}
-.mapbox.small{margin-top:18px}
-.wmap{display:block;width:100%;height:auto}
-.wmap .sea{fill:#e6edf2}.wmap .land{fill:#f4ead6;stroke:#c9b48a;stroke-width:.6}
-.wmap .mk circle{fill:#d1302a;stroke:#fff;stroke-width:2;transition:r .15s,opacity .15s;cursor:pointer}
-.wmap .mk:hover circle,.wmap .mk:focus circle,.wmap .mk.hot circle{r:10;fill:#1d2f55}
-.wmap .mk.dim circle{opacity:.18}.wmap .mk.focus circle{fill:#1d2f55;stroke-width:3}
-.bcard .bph,.cph{aspect-ratio:3/2;overflow:hidden;border-radius:4px;background:#eee;margin:-2px 0 4px}
-.ph2{width:100%;height:100%;object-fit:cover;display:block}
-.dots{display:inline-flex;gap:3px;align-items:center}.dots i{width:9px;height:9px;border-radius:50%;background:#e3dccd;display:block}.dots i.on{background:#d1302a}
-.crowdbox{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:14px}
-.hero-fig{margin:20px 0 28px}.hero-ph{width:100%;max-height:560px;object-fit:cover;border-radius:6px;display:block;height:auto}
-.hero-fig figcaption{margin-top:6px}
-.guide h2{margin-top:22px}.guide ul{padding-left:20px}.guide li{margin:6px 0}.byline{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
-.plain{list-style:none;padding:0;margin:0}.plain li{margin:6px 0}
-/* ---- camps ---- */
-.howscore{border-left:4px solid #d1302a;background:#faf6ee;padding:12px 16px;margin:18px 0;font-size:15px}
-.ranked.camps li{grid-template-columns:44px 220px 1fr;align-items:start}
-.ranked.camps .cph{margin:0}
-@media(max-width:700px){.ranked.camps li{grid-template-columns:36px 1fr}.ranked.camps .cph{grid-column:1/-1;order:-1}}
-.crewexp{background:#faf6ee;border-top:3px double var(--line)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}@media(max-width:700px){.two-col{grid-template-columns:1fr}}
-.two-col .big{background:#fff}.score-line{margin:0 0 6px;font-size:20px}
-/* ---- home travel strip ---- */
-.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-.strip a{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none}
-.strip a img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.strip a:hover img{transform:scale(1.05)}
-.strip a span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,#000a);font-weight:700;font-size:15px}
-.crumbs a{padding:0;min-height:0;display:inline}

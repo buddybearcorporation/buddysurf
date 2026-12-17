@@ -4,13 +4,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { travelPages } from "./travel.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const out = path.join(root, "dist");
 const SITE = (process.env.SITE_URL || "https://buddy.surf").replace(/\/$/, "");
 const boards = JSON.parse(fs.readFileSync(path.join(root, "data/boards.json"), "utf8"));
-const BREAKS = JSON.parse(fs.readFileSync(path.join(root, "data/breaks.json"), "utf8"));
 const HERO = fs.readFileSync(path.join(root, "src/hero.svg"), "utf8");
 const TYPES = ["Shortboard", "Fish", "Mid-length", "Longboard", "Groveler", "Step-up"];
 const LEVELS = ["Beginner", "Intermediate", "Advanced", "Expert"];
@@ -54,7 +52,7 @@ function alsoConsider(r) {
 }
 
 // ---------- layout ----------
-const NAV = [["/", "Home"], ["/boards/", "Board reviews"], ["/breaks/", "Breaks"], ["/camps/", "Surf camps"], ["/community/", "Community"]];
+const NAV = [["/", "Home"], ["/boards/", "Board reviews"], ["/review/", "Write a review"], ["/community/", "Community"]];
 function layout({ path: p, title, desc, body, ld, image, noindex }) {
   const canon = url(p);
   return `<!DOCTYPE html>
@@ -88,7 +86,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 <footer class="band"><div class="wrap">
   <span class="logo">BuddySurf</span>
   <span>Board reviews by surfers, for surfers. Est. 2026.</span>
-  <span><a href="/how-we-review/">How we review</a> · <a href="/how-we-review/#guidelines">Posting guidelines</a> · <a href="/guides/">Guides</a> · <a href="/crew/">The crew</a> · <a href="/review/">Write a review</a></span>
+  <span><a href="/how-we-review/">How we review</a> · <a href="/how-we-review/#guidelines">Posting guidelines</a> · <a href="/guides/">Guides</a></span>
 </div></footer>
 </body>
 </html>`;
@@ -109,8 +107,6 @@ add("/", layout({
    <p>BuddySurf is a crew of everyday surfers comparing notes on the boards in our quivers. Find out how a board paddles, where it shines and where it struggles before you buy.</p>
    <div class="row"><a class="btn solid" href="/boards/">Browse board reviews</a><a class="btn" href="/review/">Review your board</a></div></div>${HERO}</div></section>
   <div class="stripes" aria-hidden="true"></div>
-  <section class="band"><div class="wrap"><div class="head"><div><h2>Where to surf</h2><p class="meta" style="margin:0">Guides to 50 of the world's best breaks, plus the top 20 surf camps scored from real reviews.</p></div><div class="row" style="margin:0"><a class="btn solid" href="/breaks/">World breaks map</a><a class="btn" href="/camps/">Top surf camps</a></div></div>
-   <div class="strip">${["pipeline", "jeffreys-bay", "uluwatu", "cloudbreak", "mavericks", "chicama", "teahupoo", "malibu", "snapper-rocks", "mundaka", "raglan", "rincon"].map(id => BREAKS.find(b => b.id === id)).filter(b => b && b.photo).map(b => `<a href="/breaks/${b.id}/"><img src="/img/breaks/${b.photo.file}-sm.jpg" alt="${esc(b.photo.caption)}" loading="lazy" decoding="async"><span>${esc(b.name)}</span></a>`).join("")}</div></div></section>
   <section class="band"><div class="wrap"><div class="head"><h2>Our whole rack!</h2><a class="back" href="/boards/">Filter and search reviews</a></div>
    <div class="side"><div class="grid g2">${byRating.map(card).join("")}</div>
    <aside class="rate"><h3>How we rate a board</h3><p>Every board gets an overall grade out of 10, plus the same four sub-scores so any two boards compare, and one extra score for what that board does best. <a href="/how-we-review/">How we review</a></p>
@@ -222,7 +218,7 @@ add("/how-we-review/", layout({ path: "/how-we-review/", title: "How we review s
   <h2 id="scores">The sub-scores</h2><p>Every board is scored on the same four things, so you can compare any two boards. A fifth score covers what matters most for that board, such as noseriding or versatility.</p>
   <ul><li><b>Paddle:</b> how early it gets into waves and how easily it gets back out. 10 catches almost anything.</li><li><b>Glide:</b> how well it makes and holds speed through flat sections. 10 keeps running where others stall.</li><li><b>Turns:</b> how quickly it goes rail to rail and holds a carve. 10 turns like a much shorter board.</li><li><b>Forgiveness:</b> how kindly it treats a late takeoff, bad footwork or choppy water. 10 rarely punishes a mistake.</li></ul>
   <h2>Desk reviews</h2><p>A board marked as a desk review is written from maker specs and owner reviews, and hasn't been ridden by the crew yet. We say so on its page.</p>
-  <h2>Disclosure</h2><p>Nobody pays for a review on BuddySurf, and makers don't see reviews before they go live. BuddySurf doesn't sell boards and has no affiliate links. If that ever changes, we'll say so on every page where it applies. Board photos come from the makers and shops named under each photo, used with permission. Break and town photos are free-licensed from Wikimedia Commons, credited with the photographer and license on each page. Surf camp scores come from public Google reviews, never from the crew.</p>
+  <h2>Disclosure</h2><p>Nobody pays for a review on BuddySurf, and makers don't see reviews before they go live. BuddySurf doesn't sell boards and has no affiliate links. If that ever changes, we'll say so on every page where it applies. Board photos come from the makers and shops named under each photo, used with permission.</p>
   <h2 id="guidelines">Posting guidelines</h2><p>Every community post is checked by a moderator before it goes live.</p>
   <ul><li>Review boards you've actually ridden, and say how many sessions.</li><li>Good and bad reviews are both welcome. Be honest and specific.</li><li>Add your height, weight and level so readers can compare.</li><li>Add at least one real photo of your board. No photos of other people without their OK.</li><li>No ads, spam, personal attacks or made-up specs.</li><li>Keep comments about the board and the waves.</li></ul>
   <p>Posts that break these rules aren't published, and you'll see a short reason on your <a href="/account/">account page</a>.</p>
@@ -286,7 +282,7 @@ add("/community/", layout({ path: "/community/", title: "Community | BuddySurf",
 add("/404.html", layout({ path: "/404.html", title: "Wipeout: page not found | BuddySurf", desc: "Page not found.", noindex: true,
   body: `<section class="band"><div class="wrap"><h1>Wipeout</h1><p>That page washed away. Try the <a href="/boards/">board reviews</a> or the <a href="/">home page</a>.</p></div></section>` }));
 
-travelPages({ root, add, layout, esc, url });
+await (await import("./travel.mjs")).travelPages({ root, add, layout, esc, url, NAV, pages });
 
 // ---------- write ----------
 fs.rmSync(out, { recursive: true, force: true });

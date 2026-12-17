@@ -14,7 +14,14 @@ const K = 1000 / 360, LAT0 = 75;
 const xy = (lat, lon) => [((lon + 180) * K).toFixed(1), ((LAT0 - lat) * K).toFixed(1)];
 const campScore = c => Math.round(((c.g * c.n + 4.3 * 50) / (c.n + 50)) * 20) / 10;
 
-export function travelPages({ root, add, layout, esc, url }) {
+export function travelPages({ root, add: addPage, layout, esc, url, NAV, pages = [] }) {
+  // Add Breaks and Surf camps to the main nav, after Boards.
+  // Pages built before this call get the two links added to their nav HTML.
+  const links = '<a href="/breaks/">Breaks</a><a href="/camps/">Surf camps</a>';
+  for (const pg of pages) pg[1] = pg[1].replace(/(<nav aria-label="Main">(?:(?!<\/nav>).)*?<a href="\/boards\/"[^>]*>[^<]*<\/a>)/s, "$1" + links);
+  if (NAV && !NAV.some(([h]) => h === "/breaks/")) { const i = NAV.findIndex(([h]) => h === "/boards/"); NAV.splice(i + 1, 0, ["/breaks/", "Breaks"], ["/camps/", "Surf camps"]); }
+  // These pages carry their own stylesheet so the shared CSS stays untouched.
+  const add = (p, html) => addPage(p, html.replace("</head>", '<link rel="stylesheet" href="/travel.css">\n</head>'));
   const breaks = JSON.parse(fs.readFileSync(path.join(root, "data/breaks.json"), "utf8"));
   const campData = JSON.parse(fs.readFileSync(path.join(root, "data/camps.json"), "utf8"));
   const byId = Object.fromEntries(breaks.map(b => [b.id, b]));
